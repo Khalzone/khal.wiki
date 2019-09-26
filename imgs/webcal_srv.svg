@@ -1271,16 +1271,23 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.66693497px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.15910004"
          d="m 163.36606,226.97857 h -1.19904 v -0.33985 h 0.81851 v -3.76944 h -0.81851 v -0.34703 h 1.19904 z" />
     </g>
-    <text
-       xml:space="preserve"
+    <g
+       id="text3978-5"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.36400175px;line-height:1.25;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.15910004"
-       x="149.86716"
-       y="178.16432"
-       id="text3978-5"><tspan
-         id="tspan3976-9"
-         x="149.86716"
-         y="178.16432"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.66693497px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.15910004">[...]</tspan></text>
+       aria-label="[...]">
+      <path
+         id="path1759"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.66693497px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.15910004"
+         d="m 150.74789,174.26085 h 1.19904 v 0.34703 h -0.8185 v 3.76705 h 0.8185 v 0.34224 h -1.19904 z" />
+      <path
+         id="path1761"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.66693497px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.15910004"
+         d="m 156.62821,177.79575 q 0,-0.11487 0.055,-0.21061 0.055,-0.0957 0.15077,-0.15077 0.0957,-0.0574 0.21301,-0.0574 0.11966,0 0.21779,0.0574 0.0957,0.055 0.15078,0.15077 0.055,0.0957 0.055,0.21061 0,0.11728 -0.055,0.2154 -0.055,0.0957 -0.15078,0.15317 -0.0981,0.055 -0.21779,0.055 -0.11727,0 -0.21301,-0.055 -0.0957,-0.0574 -0.15077,-0.15317 -0.055,-0.0981 -0.055,-0.2154 z m 1.91464,0 q 0,-0.11487 0.0551,-0.21061 0.055,-0.0957 0.15077,-0.15077 0.0957,-0.0574 0.21301,-0.0574 0.11966,0 0.21539,0.0574 0.0981,0.055 0.15318,0.15077 0.055,0.0957 0.055,0.21061 0,0.11728 -0.055,0.2154 -0.055,0.0957 -0.15318,0.15317 -0.0957,0.055 -0.21539,0.055 -0.11727,0 -0.21301,-0.055 -0.0957,-0.0574 -0.15077,-0.15317 -0.0551,-0.0981 -0.0551,-0.2154 z m -3.82928,0 q 0,-0.11487 0.055,-0.21061 0.055,-0.0957 0.15077,-0.15077 0.0957,-0.0574 0.21301,-0.0574 0.11966,0 0.21779,0.0574 0.0957,0.055 0.15078,0.15077 0.055,0.0957 0.055,0.21061 0,0.11728 -0.055,0.2154 -0.055,0.0957 -0.15078,0.15317 -0.0981,0.055 -0.21779,0.055 -0.11727,0 -0.21301,-0.055 -0.0957,-0.0574 -0.15077,-0.15317 -0.055,-0.0981 -0.055,-0.2154 z" />
+      <path
+         id="path1763"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.66693497px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.15910004"
+         d="m 163.3462,178.71717 h -1.19905 v -0.33984 h 0.81851 v -3.76945 h -0.81851 v -0.34703 h 1.19905 z" />
+    </g>
     <g
        transform="matrix(2.0939109,0,0,2.0939109,-39.529493,-246.05683)"
        id="text4000"
