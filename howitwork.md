@@ -1,0 +1,75 @@
+Analyse du fonctionnement de khal
+---------------------------------
+
+Ce document reprend les différentes investigations pour essayer de comprendre le
+fonctionnement du logiciel que se soit du point de vue de l'utilisateur ou du 
+développeur.
+
+## L'écosystème autour de khal
+
+![Schéma des briques logicielles](./imgs/webcal_srv.svg)
+
+Khal a besoin de deux autre éléments pour fonctionner :
+
+ - un serveur de calendrier (au format webcal)
+ - un logiciel assurant la synchronisations des élément *'dav'*.
+
+Le schéma ci-dessus reprend les interactions entre ces différents éléments. Khal
+assure la mise en cache des événements dans une base SQLite afin d'accélérer le
+traitement des informations pour l'affichage.
+
+## Analyse du fonctionnement de khal
+
+### La configuration du logiciels
+
+Elle est assurés par [`configobj`][l_configobj], une librairie Python permettant
+l'interprétation avancée de fichier de configuration de type `ini`. Il est par
+exemple possible de définir un fichier de spécification définissant précisément
+les sections, les clefs et les valeurs attendus.
+
+#### Les sources
+
+Tout ce qui a attrait au chargement et à l'interprétation de la configuration se
+trouve dans `./source/khal/settings/` :
+
+ - `./source/khal/settings/settings.py` : source permettant le chargement et
+     l'interprétation des paramètres de configuration.
+ - `./source/khal/settings/khal.spec` : le modèle de configuration.
+ - `./source/khal/settings/utils.py` : contient tout un tas de fonctions utiles
+     pour tester les valeurs données dans le fichier de configuration. S'utilise
+     avec un objet de type [`validate`][l_validate].
+
+[l_configobj]:https://configobj.readthedocs.io/en/latest/configobj.html
+[l_validate]:https://configobj.readthedocs.io/en/latest/validate.html
+
+### Le cœur du code
+
+Les objets de base de khal sont définis dans le répertoire
+`./source/khal/khalendar/`.
+
+#### Le backend SQLite
+
+Afin d'accélérer le fonctionnement du logiciel, notamment la lecture des
+évènements, khal intègre les éléments trouvés dans les vdirs dans une base de
+données `SQLite`. L'ensemble des fonctions permettant d'interroger la base ou d'y
+ajouter des informations sont dans le fichier `./source/khal/khalendar/
+backend.py`.
+
+### Ajout d'un évènement en ligne de commande
+
+Lors d'un ajout d'un évènement en ligne de commande, une suite d'actions sont
+effectuées par khal. Nous allons tenter de suivre l'enchaînement des fonctions
+pour les détailler ici. Voici un exemple de commande valide : 
+
+```
+khal new -a Personnel 19.10. 8:00 évènement
+```
+
+ - Appel de `_get_cli()` via le `__main__` dans le source  `./cli.py`
+ - Appel de `controller.newfromstring()` via `new_func()` (`controller.py`)
+     depuis `_get_cli.new()`.
+ - Appel de `parse_datetime.eventinfofstr()` (`parse_datetime.py`) depuis
+     `controller.newfromstring()`
+ - Appel de `guessrangefstr()` (`parse_datetime.py`) depuis
+     `parse_datetime.eventinfofstr()`.
+
