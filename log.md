@@ -11,7 +11,7 @@ présente dans le bugtracker du projet sous le numéro [#805][l_bug805]
 
 ## Synchro vdirsyncer
 
-Une piste pour une autre demande de fonctionnalité à `kha` : mettre à jour le caldav depuis khal.
+Une piste pour une autre demande de fonctionnalité à `khal` : mettre à jour le caldav depuis khal.
 Demande présente de manière récurrente : [#865][1_bug865] , [#145][1_bug145] , [#700][1_bug700]
 
 [1_bug865]:https://github.com/pimutils/khal/issues/865
