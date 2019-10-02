@@ -51,6 +51,8 @@ Les fichiers à modifier seraient donc :
 
 [l_bug805]:https://github.com/pimutils/khal/issues/805
 
+![test](~/licence/PROJET/modif_duration.jpeg)
+
 ## Synchro vdirsyncer
 
 Une piste pour une autre demande de fonctionnalité à `khal` : mettre à jour le
