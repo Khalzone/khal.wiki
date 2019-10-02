@@ -36,7 +36,7 @@ trouve dans `./source/khal/settings/` :
      l'interprétation des paramètres de configuration.
  - `./source/khal/settings/khal.spec` : le modèle de configuration.
  - `./source/khal/settings/utils.py` : contient tout un tas de fonctions utiles
-     pour tester les valeurs données dans le fichier de configuration. S'utilise
+     pour tester les valeurs de type particulier données dans le fichier de configuration. S'utilise
      avec un objet de type [`validate`][l_validate].
 
 [l_configobj]:https://configobj.readthedocs.io/en/latest/configobj.html
