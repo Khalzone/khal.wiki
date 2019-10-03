@@ -7,7 +7,7 @@ Nous allons ajouter une première fonctionnalité à `khal` : définir une optio
 permettant de spécifier la durée par défaut d'un évènement. Cette demande est
 présente dans le bugtracker du projet sous le numéro [#805][l_bug805]
 
-Le journal relatif à cette demande peut être vu [ici][./log/issue805.md].
+Le journal relatif à cette demande peut être vu [ici][log/issue805.md].
 
 [l_bug805]:https://github.com/pimutils/khal/issues/805
 
