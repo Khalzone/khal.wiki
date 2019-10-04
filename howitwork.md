@@ -73,3 +73,18 @@ khal new -a Personnel 19.10. 8:00 évènement
  - Appel de `guessrangefstr()` (`parse_datetime.py`) depuis
      `parse_datetime.eventinfofstr()`.
 
+## Les tests
+
+Khal est "livré" avec un ensembles de testa afin de vérifier le bon
+fonctionnement des différent objets et fonctions du logiciel. Les tests
+unitaires sont réalisés avec l'aide de [`pytest`][l_pytest] et les tests de
+compatibilités avec [`tox`][l_tox].
+
+[l_pytest]:https://pytest.org/en/latest/
+[l_tox]:https://tox.readthedocs.io/en/latest/
+
+### Tox
+
+### pytest
+
+
