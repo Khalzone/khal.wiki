@@ -64,14 +64,31 @@ pour les détailler ici. Voici un exemple de commande valide :
 ```
 khal new -a Personnel 19.10. 8:00 évènement
 ```
+#### Appel de `_get_cli()` via le `__main__` dans le source  `./cli.py`
 
- - Appel de `_get_cli()` via le `__main__` dans le source  `./cli.py`
- - Appel de `controller.newfromstring()` via `new_func()` (`controller.py`)
-     depuis `_get_cli.new()`.
- - Appel de `parse_datetime.eventinfofstr()` (`parse_datetime.py`) depuis
-     `controller.newfromstring()`
- - Appel de `guessrangefstr()` (`parse_datetime.py`) depuis
-     `parse_datetime.eventinfofstr()`.
+ - Construit les commandes et les arguments via `click`
+ - **@global_options** construit `config`, le chemin du fichier de conf de khal
+ - la fonction `cli()` est appelée par défaut
+   - `prepare_context()` construit `ctx.obj["conf_path"] = config`
+   - `prepare_context()` construit `ctx.obj["conf"]` en appelant `get_conf(config)`. Contient toute la configuration.
+
+#### Appel de `controller.newfromstring()` via `new_func()` (`controller.py`) depuis `_get_cli.new()`
+
+Notre commande `khal new` fait entrer dans la fonction `_get_cli.new()`.
+
+`new_func` (instance de `controller.newfromstring()`) est appelée en passant en premier paramètre `build_collection()`. Cette fonction retourne une instance de `khalendar.CalendarCollection` qui contient la collection des calendriers sélectionnées pour la commande en cours d'exécution, ainsi que les méthodes pour écrire / mettre à jour / supprimer dans la base de données et dans les vdirs.
+
+ - `khalendar.CalendarCollection` est le premier argument de `new_func()`
+ - Appel de `parse_datetime.eventinfofstr()` (`parse_datetime.py`)
+   - Appel de `guessrangefstr()` (`parse_datetime.py`)
+
+Le retour de `parse_datetime.eventinfofstr()` est stocké dans la variable **info**. Elle contient les informations concernant le nouvel evènement entré en ligne de commande, parsées et calculées. Par exemple, pour la ligne
+
+```
+khal new -a Personnel 19.10. 8:00 évènement
+```
+
+la valeur de **info** sera `('19.10.', '8:00', 'évènement')`
 
 ## Les tests
 
