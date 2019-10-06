@@ -108,10 +108,14 @@ compatibilités avec [`tox`][l_tox].
 les infos se trouvent dans doc/source/hacking.rst
 
 `pip3 install pytest'
+
 'cd test'
+
 'py.test tests`
 
 `tests/conftest.py:6: in <module> '
+
 'import pytz'
+
 'E   ImportError: No module named pytz`
 
