@@ -109,7 +109,24 @@ compatibilités avec [`tox`][l_tox].
 
 ### Tox
 
+Il ets possible de limiter les tests réalisés par `tox` via la ligne de
+commande. On évite de lancer toute la batterie de tests juste pour une
+modification mineure, par exemple :
+
+```
+tox -e py36 tests/cli_test.py
+```
+
+ - `-e` : specifie l'environnement de test, ici Python 3.6 (`py36`)
+ - `tests/cli_test.py` spécifie les paramètres passés à pytest lors de son
+     invocation par tox. 
+
 ### pytest
+
+`pytest` eets une librairie Python pour réaliser des tests unitaires. Dans le
+cas de `khal`, les test se trouvent dans le répertoire `tests/`. Il est possible
+de demander à `pytest` de réaliser l'ensemble des tests en ne mettant pas de
+paramètres.
 
 les infos se trouvent dans doc/source/hacking.rst
 
