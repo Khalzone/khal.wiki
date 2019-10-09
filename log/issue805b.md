@@ -1,0 +1,88 @@
+Issue 805b
+----------
+
+Modification de l'issue805 pour permettre de définir des temps par défaut pour
+chacun des calendriers définis dans la configuration de khal.
+
+## Implémentation
+
+### Configuration
+
+La première modification concerne le ```khal/settings/khal.spec```. Le réglage
+se fait désormais dans la section ```[calendars]```. Le nom des variables reste
+le même.
+
+```ini
+[calendars]
+# Define the defaut duration for an allday event
+default_duration_date = timedelta(default='1d')
+
+# Define the default duration for an event
+default_duration_datetime = timedelta(default='1h')
+```
+### Modification des sources depuis l'issue805
+
+#### build_collection dans khal/cli.py
+
+La configuration des valeurs par défaut étant définie pour chaque calendrier,
+l'objet ```khalendar.Collection``` renvoyé par la fonction
+```build_collection``` doit contenir les valeurs. La modification porte sur la
+boucle qui charge chaque calendrier:
+
+```python
+for name, cal in conf['calendars'].items():
+  if selection is None or name in selection:
+    props[name] = {
+      'name': name,
+      'path': cal['path'],
+      'readonly': cal['readonly'],
+      'color': cal['color'],
+      'priority': cal['priority'],
+      'ctype': cal['type'],
+      'default_duration_date': cal['default_duration_date'],
+      'default_duration_datetime': cal['default_duration_datetime']
+    }
+```
+
+#### Appel de eventinofstr() dans khal/controllers.py
+
+Lorsque la commande ```new``` est appelée pour ajouter un nouvel évènement,
+```parse_datetime.eventinfofstr()``` doit faire appel à la bonne section dans la
+configuration, c'est-à-dire à l'option qui est inclue dans la calendrier
+sélectionné pour l'ajout d'évènement. Il est déjà passé en paramètre de la
+fonction ```new_from_string()``` donc il n'y a plus qu'à le récupérer
+
+```python
+def new_from_string(collection, calendar_name, conf, info, location=None,
+                    categories=None, repeat=None, until=None, alarms=None,
+                    format=None, env=None):
+    """construct a new event from a string and add it"""
+    info = parse_datetime.eventinfofstr(
+        info, conf['locale'],
+        conf['calendars'][calendar_name]['default_duration_date'],
+        conf['calendars'][calendar_name]['default_duration_datetime'],
+        adjust_reasonably=True, localize=False
+    )
+```
+
+#### Modification de config_checks() dans khal/settings/utils.py
+
+J'ai remarqué que lors de l'appel de la méthode ```config_checks()```, les
+calendriers de ```type = discover``` subissaient un traitement différent.
+Ils obtiennent des valeurs par défaut écrites en dur en non pas lues dans le
+fichier de configuration. Je n'ai pas bien compris la portée des calendriers de
+type ```discover``` pour l'instant mais il me semble intéressant pour une
+question de cohérence de définir les valeurs par défaut dans cette
+section également.
+
+```python
+for vdir in sorted(vdirs_complete):
+    calendar = {'path': vdir,
+      'color': _get_color_from_vdir(vdir),
+      'type': _get_vdir_type(vdir),
+      'readonly': False,
+      'priority': 10,
+      'default_duration_date': '1d',
+      'default_duration_datetime': '1h'
+    }
+```
