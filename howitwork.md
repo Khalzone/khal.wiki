@@ -109,7 +109,7 @@ compatibilités avec [`tox`][l_tox].
 
 ### Tox
 
-Il ets possible de limiter les tests réalisés par `tox` via la ligne de
+Il est possible de limiter les tests réalisés par `tox` via la ligne de
 commande. On évite de lancer toute la batterie de tests juste pour une
 modification mineure, par exemple :
 
@@ -123,11 +123,26 @@ tox -e py36 tests/cli_test.py
 
 ### pytest
 
-`pytest` eets une librairie Python pour réaliser des tests unitaires. Dans le
-cas de `khal`, les test se trouvent dans le répertoire `tests/`. Il est possible
-de demander à `pytest` de réaliser l'ensemble des tests en ne mettant pas de
-paramètres.
+`pytest` est une librairie Python pour réaliser des tests unitaires. Dans le
+cas de `khal`, ils se trouvent dans le répertoire `tests/`.
 
 les infos se trouvent dans doc/source/hacking.rst
 
-`pip3 install pytest'
+`pip3 install pytest`
+
+### limiter les tests à exécuter.
+
+pour exécuter l'ensemble des test, il suffit de le lancer à la racine du dépôt.
+Mais il est possible de lancer une batterie de tests en particulier : 
+
+```
+py.test tests/cli_test.py
+```
+
+Il est aussi possible de specifier un test en particulier à l'intérieur d'un
+fichier de test en rajoutant le nom de la fonction après le nom du fichier après
+`::`. Par exemple 
+
+```
+py.test tests/cli_test::test_configure_no_vdir
+```
