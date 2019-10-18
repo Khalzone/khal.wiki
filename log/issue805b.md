@@ -86,3 +86,44 @@ for vdir in sorted(vdirs_complete):
       'default_duration_datetime': '1h'
     }
 ```
+
+## Écriture des tests
+
+### Test de configurations
+
+Le fichier ```tests/settings_test.py``` teste si khal récupère les bons
+objets depuis les fichiers de configuration. Deux variables ont été ajoutées
+dans le ```khal.spec``` pour chaque durée par défaut, il va donc falloir
+adapter certains tests, et même écrire un test afin de savoir si khal
+récupère bien les bonnes variables avec les bonnes durées en fonction
+des configurations données.
+
+Le commit correspondant est visible
+[ici](https://github.com/Khalzone/khal/commit/7c41b71f76808488b623f1a19a273488bfbcd066)
+
+## Parsedatetime
+
+Dans le fichier ```tests/parse_datetime_test.py``` sont écrits les tests
+qui concernent toutes les formes différentes qu'est capable de comprendre
+**khal** lorsqu'on lui donne des paramètres en ligne de commande, en fonction
+de beaucoup d'éléments, notamment:
+
+- Les différents locales
+- Si une fin est indiquée à l'évènement ou pas
+- Si ce sont des *date* ou des *datetime* indiqués dans la ligne de commande
+- etc.
+
+Au début les tests renvoyaient plein d'erreurs, notamment du
+au fait que la fonction ```eventinfofrstr()``` attend désormais
+les deux paramètres supplémentaires **default_date_duration** et
+**default_datetime_duration**. Les deux paramètres en question ont été
+rajoutés avec une valeur par défaut dans l'appel de la fonction des tests.
+
+```python
+info = eventinfofstr(' '.join(info), locale,
+                         default_duration_date=dt.timedelta(days=1),
+                         default_duration_datetime=dt.timedelta(seconds=3600),
+                         adjust_reasonably=True, localize=False)
+```
+
+
