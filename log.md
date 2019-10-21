@@ -24,4 +24,5 @@ caldav depuis khal.  Demande présente de manière récurrente : [#865][1_bug865
 ## Couleur par défaut dans ikhal
 
 Changer la ouleur par défaut du theme dark :  
+
 [1_bug633]:https://github.com/pimutils/khal/issues/633
