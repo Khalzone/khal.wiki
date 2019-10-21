@@ -20,3 +20,7 @@ caldav depuis khal.  Demande présente de manière récurrente : [#865][1_bug865
 [1_bug865]:https://github.com/pimutils/khal/issues/865
 [1_bug145]:https://github.com/pimutils/khal/issues/145
 [1_bug700]:https://github.com/pimutils/khal/issues/700
+
+## Couleur par défaut dans ikhal
+
+[1_bug633]:https://github.com/pimutils/khal/issues/633
