@@ -1,7 +1,9 @@
 # Issue #705
+
 **[#705](https://github.com/pimutils/khal/issues/705)**
 
 ### Situation
+
 Les schémas de couleurs ne donnent pas satisfaction
 
 > Colors color theme should be changeable through the color theme.
