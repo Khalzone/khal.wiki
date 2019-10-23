@@ -51,23 +51,20 @@ paramètre se fait dans `settings/khal.spec` comme ci-dessous :
 
 ```python
 # Define the defaut duration for an allday event
-default_timedelta_date = timedelta(default='1d')
+default_duration_date = timedelta(default='1d')
 
 # Define the default duration for an event
-default_timedelta_datetime = timedelta(default='1h')
+default_duration_datetime = timedelta(default='1h')
 ```
 
- - `default_timedelta_datetime` définissant la durée par défaut d'un événement 
+ - `default_duration_datetime` définissant la durée par défaut d'un événement 
      au format `timedelta`
- - `default_timedelta_date` définissant le nombre de jour par défaut d'un 
+ - `default_duration_date` définissant le nombre de jour par défaut d'un 
      événement de type "toute la journée", aussi au format `timedelta`
-
-NOTE: je ne suis pas convaincu par le nom des paramètres, ils ne sont pas assez
-explicite à mon avis.
 
 #### Validation des paramètres
 
-TODO: voir pour créer une fonction pour valider `default_timedelta_date` afin
+TODO: voir pour créer une fonction pour valider `default_duration_date` afin
 que se soir forcément des jours entiers
 
 ### Modification des sources
@@ -78,4 +75,14 @@ Le dictionnaire de configuration est transmit depuis `cli.new()` à
 Il faut dire que ce serait charge inutilement notre fonction. Nous lui rajoutons
 donc seulement nos deux paramètres.
 
-De là il suffit de les donner en paramètres de la fonction `guessrangefstr()`
+De là il suffit de les donner en paramètres de la fonction `guessrangefstr()` en
+la modifiant cone suit :
+
+```python
+def guessrangefstr(daterange, locale,
+                   default_timedelta_date=dt.timedelta(days=1),
+                   default_timedelta_datetime=dt.timedelta(hours=1),
+                   adjust_reasonably=False,
+                   ):
+```
+
