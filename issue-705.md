@@ -1,4 +1,4 @@
-### Issue #705
+# Issue #705
 
 **[#705](https://github.com/pimutils/khal/issues/705)**
 
@@ -19,15 +19,18 @@ _Une documentation plus propre peut etre une solution_
 
 ## Contribution envisagée
 
-Ajout d'un theme pour terminaux 256 couleurs pour une maitrise plus fine des couleurs souhaitées
+### Ajout d'un theme 
+
+Pour terminaux 256 couleurs afin d'avoir une maitrise plus fine des couleurs souhaitées
 
 * **khal/settings/khal.spec** défini les themes disponibles dans **khal/ui/colors.py** et désigne celui utilisé par défaut.
 
 * Un nouveau theme  _colors256_ est ajouté à khal/ui/colors.py en utilisant le [codage xterm](https://jonasjacek.github.io/colors/) compatible avec [urwid](http://urwid.org/) , le moteur de rendu.
 
-Documentation
+### Documentation
 
 **khal/ui/__init__.py** contient  les fonctions apellant urwid ainsi qu'un descriptif en ASCCI-art de l'interface.
+
 
 #   +--ClassicView(Pane)---------------------------------------+
 #   |                                                          |
