@@ -17,9 +17,9 @@ _Ceci devrait etre facilement réalisable en placant une variable de type et en 
 _(comme urwid itere au-dessus de la liste de la palette et apres attribue par-dessus les précédentes avec le meme nom)_
 _Une documentation plus propre peut etre une solution_
 
-## Contribution envisagée
+### Contribution envisagée
 
-### Ajout d'un theme pour terminaux 256 couleurs pour une maitrise plus fine des couleurs souhaitées
+#### Ajout d'un theme pour terminaux 256 couleurs pour une maitrise plus fine des couleurs souhaitées
 
 * **khal/settings/khal.spec** défini les themes disponibles dans **khal/ui/colors.py** et désigne celui utilisé par défaut.
 
