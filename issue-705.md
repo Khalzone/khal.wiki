@@ -6,14 +6,15 @@
 
 Les schémas de couleurs ne donnent pas satisfaction
 
-> Colors color theme should be changeable through the color theme.
-> This should be easily doable by literal_evaling a string and adding it to the selected color theme (as urwid iterates over the palette list and later attributes overwrite earlier ones with the same name).
-> Proper documentation might be an issue.
+> _Colors color theme should be changeable through the color theme._
+> _This should be easily doable by literal_evaling a string and adding it to the selected color theme (as urwid iterates over the palette list and later attributes overwrite earlier ones with the same name)._
+> _Proper documentation might be an issue._
 
-> Les couleurs du theme couleur devraient etre modifiables dans/au travers du theme de couleur.
-> Ceci devrait etre facilement réalisable en placant une variable de type et en l'ajoutant dans le theme désiré.
-> (comme urwid itere au-dessus de la liste de la palette et apres attribue par-dessus les précédentes avec le meme nom)
-> Une documentation plus propre peut etre une solution
+Traduction
+_Les couleurs du theme couleur devraient etre modifiables dans/au travers du theme de couleur._
+_Ceci devrait etre facilement réalisable en placant une variable de type et en l'ajoutant dans le theme désiré._
+_(comme urwid itere au-dessus de la liste de la palette et apres attribue par-dessus les précédentes avec le meme nom)_
+_Une documentation plus propre peut etre une solution_
 
 ## Contribution envisagée
 
