@@ -19,13 +19,18 @@ _Une documentation plus propre peut etre une solution_
 
 ## Contribution envisagée
 
-### Ajout d'un theme 
+### Ajout d'un theme incluant des variables
 
+L'idée est de permettre aux utilisateurs 
+* de modifier 3 à 5 couleurs seulement pour avoir un theme
+* que les couleurs ne soient pas modifiées par le changement de theme des terminaux (on envoie à urwid des valeurs hexa et non des noms de couleur en str)
 Pour terminaux 256 couleurs afin d'avoir une maitrise plus fine des couleurs souhaitées
+
+Pour ceci on prévoit de faire un proof of concept afin de le soumettre aux mainteneurs avant de passer du temps dessus.
 
 * **khal/settings/khal.spec** défini les themes disponibles dans **khal/ui/colors.py** et désigne celui utilisé par défaut.
 
-* Un nouveau theme  _colors256_ est ajouté à khal/ui/colors.py en utilisant le [codage xterm](https://jonasjacek.github.io/colors/) compatible avec [urwid](http://urwid.org/) , le moteur de rendu.
+* Un nouveau theme  _colors256_ à khal/ui/colors.py en utilisant le [codage xterm](https://jonasjacek.github.io/colors/) compatible avec [urwid](http://urwid.org/) , le moteur de rendu.
 
 ### Documentation
 
