@@ -39,3 +39,27 @@ Pour ceci on prévoit de faire un proof of concept afin de le soumettre aux main
 
 Toutefois ce dernier ne permet pas d'identifier tous les composants colorés dans khal/ui/colors.py
 Un descriptif plus parlant rendrait le paramétrage plus aisé (en attendant l'apparition de variables de couleurs )
+
+### Points durs
+
+Trouver les éléments impactés par les variables dans color.py
+* line header
+* default_color
+* bright
+* list
+* list focused
+* edit focused
+* button
+* button focused
+* weeknumber_right
+* alert
+* mark
+* frame
+* frame focus
+* frame focus color
+* frame focus top
+* editfc
+* editbx
+* editcp
+* popupbg
+* popupbg
