@@ -47,6 +47,8 @@ exemple :
 
 ### Points durs
 
+Pas mal de modifs sur trois fichiers. Encore des incertitudes sur le code.
+
 Trouver les éléments impactés par les variables dans color.py
 * line header
 * default_color
@@ -57,14 +59,12 @@ Trouver les éléments impactés par les variables dans color.py
 * button
 * button focused
 * weeknumber_right
+* weeknumber_left
 * alert
 * mark
-* frame
 * frame focus
 * frame focus color
 * frame focus top
 * editfc
 * editbx
 * editcp
-* popupbg
-* popupbg
