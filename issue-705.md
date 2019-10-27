@@ -29,7 +29,7 @@ L'idée est de permettre aux utilisateurs
 
 Pour ceci on prévoit de faire un proof of concept afin de le soumettre aux mainteneurs avant de passer du temps dessus.
 
-* **khal/settings/khal.spec** défini les themes disponibles dans **khal/ui/colors.py** et désigne celui utilisé par défaut.
+* **khal/settings/khal.spec** définit les themes disponibles dans **khal/ui/colors.py** et désigne celui utilisé par défaut.
 
 * Un nouveau theme  _colors256_ à khal/ui/colors.py en utilisant le [codage xterm](https://jonasjacek.github.io/colors/) compatible avec [urwid](http://urwid.org/) , le moteur de rendu.
 
@@ -38,7 +38,12 @@ Pour ceci on prévoit de faire un proof of concept afin de le soumettre aux main
 **khal/ui/__init__.py** contient  les fonctions apellant urwid ainsi qu'un descriptif en ASCCI-art de l'interface.
 
 Toutefois ce dernier ne permet pas d'identifier tous les composants colorés dans khal/ui/colors.py
-Un descriptif plus parlant rendrait le paramétrage plus aisé (en attendant l'apparition de variables de couleurs )
+Un descriptif plus parlant rendrait le paramétrage plus aisé (ascii art évoqué dans le fil de discussion)
+
+La fonction urwid.WidgetWrap.__init__() permet d'appeler les attibuts. 
+En l'enrichissant avec la fonction urwid.AttrMap() on peut appeler la couleur souhaitée :
+exemple :
+`urwid.WidgetWrap.__init__(self, urwid.AttrMap(self.pile, 'popupbg'))`
 
 ### Points durs
 
