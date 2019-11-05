@@ -6,8 +6,8 @@ Avec les couleurs **nommées** dans le gestionnaire de fenetre le theme d'ikhal 
 
 **colors256**
 
-Le theme colors256 introduit un fonctionnement différent et est pour l'instant destiné à l'utilisation dev.
-Quatre variables permettent de modifier l'ensemble des paramètres existants avec un code 256 couleurs.
+Le theme colors256 introduit un fonctionnement différent.
+Les quatre variables renvoient un code 256 couleurs au theme modifié pour l'occasion.
 L'utilisation d'un code 256 couleurs plutot qu'un nom de couleur entraine comportement différent d'urwid.
 
 **Interet du 256colors**
