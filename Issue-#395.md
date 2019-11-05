@@ -7,21 +7,20 @@ La modificication  des lignes suivantes permet de modifier les couleurs
 
 class Choice(urwid.PopUpLauncher):
 234
- -        urwid.PopUpLauncher.__init__(self, self.button)
- +        urwid.PopUpLauncher.__init__(self, urwid.AttrMap(self.button, 'alert'))
+        urwid.PopUpLauncher.__init__(self, self.button)
+        urwid.PopUpLauncher.__init__(self, urwid.AttrMap(self.button, 'alert'))
 
 class ChoiceList(urwid.WidgetWrap):
--        urwid.WidgetWrap.__init__(self, urwid.AttrMap(fill, 'popupbg'))
-+        urwid.WidgetWrap.__init__(self, urwid.AttrMap(fill, 'alert'))
+        urwid.WidgetWrap.__init__(self, urwid.AttrMap(fill, 'popupbg'))
+        urwid.WidgetWrap.__init__(self, urwid.AttrMap(fill, 'alert'))
 
-On dirait qu'il y a une coquille dans la désignation de la variable de couleur
+Coquille dans la désignation de la variable de couleur
 "editfc" ou "edit focused" ? ne serait-il pas pertinent de n'en utiliser qu'une ?
 395
--        self._original_widget = urwid.AttrMap(EditWidget(*args, **kwargs), 'edit', 'editf')
-+        self._original_widget = urwid.AttrMap(EditWidget(*args, **kwargs), 'edit', 'edit focused')
+        self._original_widget = urwid.AttrMap(EditWidget(*args, **kwargs), 'edit', 'editf')
+        self._original_widget = urwid.AttrMap(EditWidget(*args, **kwargs), 'edit', 'edit focused')
 
-
-
+## Sans impact
 
 La modification des lignes suivantes ne semble pas avoir d'impact
 (modification du parametre de couleur ou introduction de set_attr_map()
