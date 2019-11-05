@@ -1,14 +1,12 @@
-## Ajout de deux themes de couleur paramétrés par variables
-**simply**
+## Ajout de deux themes de couleur 
+**easy**
 
-Quatre variables permettent de modifier l'ensemble des paramètres existants du theme.
-Avec les couleurs **nommées** dans le gestionnaire de fenetre le theme d'ikhal reste donc cohérent avec le thème choisi pour la console.
+Les variables sont classées.
 
 **colors256**
-
-Le theme colors256 introduit un fonctionnement différent.
-Les quatre variables renvoient un code 256 couleurs au theme modifié pour l'occasion.
+Quatre variables renvoient un code 256 couleurs au theme modifié pour gérer ces codes.
 L'utilisation d'un code 256 couleurs plutot qu'un nom de couleur entraine comportement différent d'urwid.
+Les couleurs 
 
 **Interet du 256colors**
 
