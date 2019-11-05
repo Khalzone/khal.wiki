@@ -12,4 +12,4 @@ L'utilisation d'un code 256 couleurs plutot qu'un nom de couleur entraine compor
 
 **Interet du 256colors**
 
-D'un point de vue dev l'itilisation des couleurs nommées est un inconvénient car cela rends difficile d'identifier les champs et textes impactés par urwid. Tandis que l'utilisation d'un code 256 couleurs le permet car c'est le code couleur choisi qui reste et non le nom de couleur.
+L'utilisation des couleurs nommées rends difficile d'identifier les champs et textes impactés par urwid. Tandis que l'introduction d'un code 256 couleurs le permet car c'est ce code couleur qui est appliqué indépendamment du theme console.
