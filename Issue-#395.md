@@ -7,8 +7,9 @@ La modificication  des lignes suivantes permet de modifier les couleurs
 
 class Choice(urwid.PopUpLauncher):
 234
-`        urwid.PopUpLauncher.__init__(self, self.button)`
-        `urwid.PopUpLauncher.__init__(self, urwid.AttrMap(self.button, 'alert'))`
+
+`urwid.PopUpLauncher.__init__(self, self.button)`
+`urwid.PopUpLauncher.__init__(self, urwid.AttrMap(self.button, 'alert'))`
 
 class ChoiceList(urwid.WidgetWrap):
         urwid.WidgetWrap.__init__(self, urwid.AttrMap(fill, 'popupbg'))
