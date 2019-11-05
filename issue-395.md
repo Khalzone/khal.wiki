@@ -12,4 +12,4 @@ les couleurs définies ne sont pas impactées par le choix de thème de couleur 
 
 ## Ajout d'un asciiart
 
-Destiné à aider à la compréhension.
+Pour aider à la compréhension.
