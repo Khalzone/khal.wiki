@@ -4,4 +4,29 @@ https://github.com/pimutils/khal/issues/809
 _Objectif_ : Ajout d'une fonctionnalité permettant de modifier le format de la date d'affichage, notamment pour les chiffres : `1, 2, 3 ...` --> `01, 02, 03`
 
 ## Étude du fonctionnement de l'affichage
-Le but étant de modifier l'affichage nous devons définir dans khal quelle est la méthode le permettant. Dans ce cas là, nous pouvons voir depuis la fonction `calendar` dans le fichier .... to be continued
+Le but étant de modifier l'affichage nous devons définir dans khal quelle est la méthode le permettant. Dans le cas de khal, tout se qui est relatif à l'affichage est géré dans le fichier `calendar_display.py`. Plus spécifiquement la modification de l'affichage des dates, ou plutôt de la création d'une liste de jours dans une variable semaine, est géré grâce à la méthode `str_week` : 
+```python
+def str_week(week, today, collection=None,
+             hmethod=None, default_color=None, multiple=None, color=None,
+             highlight_event_days=False, locale=None, bold_for_light_color=True):
+
+    strweek = ''
+    for day in week:
+        # print('{:02d}'.format(day.day))
+        if day == today:
+            day = style(str(day.day).rjust(2), reverse=True)
+        elif highlight_event_days:
+            devents = list(collection.get_calendars_on(day))
+            if len(devents) > 0:
+                day = str_highlight_day(day, devents, hmethod, default_color,
+                                        multiple, color, bold_for_light_color, collection)
+            else:
+                day = str(day.day).rjust(2)
+        else:
+            day = str(day.day).rjust(2)
+        strweek = strweek + day + ' '
+    return strweek
+```
+Comme dit précédemment, cette fonction va creer une liste de jours `day` correspondant à une semaine. C'est donc ici que sont formaté l'affichage des jours.
+
+Par défaut khal ajoute manuellement un espace devant les chiffres pour des raisons d'affichages plus propre grâce à la méthode `rjust`.
