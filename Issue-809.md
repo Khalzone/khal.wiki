@@ -4,7 +4,7 @@ https://github.com/pimutils/khal/issues/809
 _Objectif_ : Ajout d'une fonctionnalité permettant de modifier le format de la date d'affichage, notamment pour les chiffres : `1, 2, 3 ...` --> `01, 02, 03`
 
 ## Étude du fonctionnement de l'affichage
-Le but étant de modifier l'affichage nous devons définir dans khal quelle est la méthode le permettant. Dans le cas de khal, tout se qui est relatif à l'affichage est géré dans le fichier `calendar_display.py`. Plus spécifiquement la modification de l'affichage des dates, ou plutôt de la création d'une liste de jours dans une variable semaine, est géré grâce à la méthode `str_week` : 
+Le but étant de modifier l'affichage nous devons définir dans khal quelle est la méthode le permettant. Dans le cas de khal, tout se qui est relatif à l'affichage est géré dans le fichier `calendar_display.py`. Plus spécifiquement la modification de l'affichage des dates, ou plutôt de la création d'une liste de jours dans une variable semaine, est géré grâce à la méthode `str_week` :
 ```python
 def str_week(week, today, collection=None,
              hmethod=None, default_color=None, multiple=None, color=None,
@@ -29,4 +29,74 @@ def str_week(week, today, collection=None,
 ```
 Comme dit précédemment, cette fonction va creer une liste de jours `day` correspondant à une semaine. C'est donc ici que sont formaté l'affichage des jours.
 
-Par défaut khal ajoute manuellement un espace devant les chiffres pour des raisons d'affichages plus propre grâce à la méthode `rjust`.
+Par défaut khal ajoute manuellement un espace devant les chiffres pour des raisons d'affichages plus propre grâce à la méthode `rjust()`.
+
+La page de documentation de la méthode rjust() nous indique que par défaut elle complète la chaine par des espaces. Cependant nous pouvons y passer un second paramètre pour définir une chaine spécifique afin de combler le vide pour que la chaine de caractère originale.
+
+## Résolution du problème
+
+Dans notre cas il est intéressant que la chaine de caractère fasse 2 caractères (pour des jours allant de '1' à '31') et pour notre problèmatique il faudrait remplacer l'espace qui est ajouter par défaut par un '0'. Ainsi les chiffres de '1' à '9' seraient de la forme '01' à '09'.
+
+Le code de la méthode `str_week` modifié serait le suivant :
+
+```python
+def str_week(week, today, collection=None,
+             hmethod=None, default_color=None, multiple=None, color=None,
+             highlight_event_days=False, locale=None, bold_for_light_color=True):
+
+    strweek = ''
+    for day in week:
+        # print('{:02d}'.format(day.day))
+        if day == today:
+            day = style(str(day.day).rjust(2, '0'), reverse=True)
+        elif highlight_event_days:
+            devents = list(collection.get_calendars_on(day))
+            if len(devents) > 0:
+                day = str_highlight_day(day, devents, hmethod, default_color,
+                                        multiple, color, bold_for_light_color, collection)
+            else:
+                day = str(day.day).rjust(2, '0')
+        else:
+            day = str(day.day).rjust(2, '0')
+        strweek = strweek + day + ' '
+    return strweek
+
+```
+
+Modifications :
+
+
+```python
+      lu ma me je ve sa di     No events
+nov.  28 29 30 31  1  2  3     
+       4  5  6  7  8  9 10     
+      11 12 13 14 15 16 17     
+      18 19 20 21 22 23 24     
+déc.  25 26 27 28 29 30  1     
+       2  3  4  5  6  7  8     
+       9 10 11 12 13 14 15     
+      16 17 18 19 20 21 22     
+      23 24 25 26 27 28 29     
+janv. 30 31  1  2  3  4  5     
+       6  7  8  9 10 11 12     
+      13 14 15 16 17 18 19     
+      20 21 22 23 24 25 26     
+févr. 27 28 29 30 31  1  2  
+```
+```python
+      lu ma me je ve sa di     No events
+nov.  28 29 30 31 01 02 03     
+      04 05 06 07 08 09 10     
+      11 12 13 14 15 16 17     
+      18 19 20 21 22 23 24     
+déc.  25 26 27 28 29 30 01     
+      02 03 04 05 06 07 08     
+      09 10 11 12 13 14 15     
+      16 17 18 19 20 21 22     
+      23 24 25 26 27 28 29     
+janv. 30 31 01 02 03 04 05     
+      06 07 08 09 10 11 12     
+      13 14 15 16 17 18 19     
+      20 21 22 23 24 25 26     
+févr. 27 28 29 30 31 01 02  
+```
