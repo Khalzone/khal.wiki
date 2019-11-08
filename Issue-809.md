@@ -4,7 +4,7 @@ https://github.com/pimutils/khal/issues/809
 _Objectif_ : Ajout d'une fonctionnalité permettant de modifier le format de la date d'affichage, notamment pour les chiffres : `1, 2, 3 ...` --> `01, 02, 03`
 
 ## Étude du fonctionnement de l'affichage
-Le but étant de modifier l'affichage nous devons définir dans khal quelle est la méthode le permettant. Dans le cas de khal, tout se qui est relatif à l'affichage est géré dans le fichier `calendar_display.py`. Plus spécifiquement la modification de l'affichage des dates, ou plutôt de la création d'une liste de jours dans une variable semaine, est géré grâce à la méthode `str_week` :
+Le but étant de modifier l'affichage nous devons étudier dans khal quelle est la méthode le permettant. Dans le cas de khal, tout se qui est relatif à l'affichage est géré dans le fichier `calendar_display.py`. Plus spécifiquement la modification de l'affichage des dates, ou plutôt de la création d'une liste de jours dans une variable semaine, est géré grâce à la méthode `str_week` :
 ```python
 def str_week(week, today, collection=None,
              hmethod=None, default_color=None, multiple=None, color=None,
@@ -27,7 +27,7 @@ def str_week(week, today, collection=None,
         strweek = strweek + day + ' '
     return strweek
 ```
-Comme dit précédemment, cette fonction va creer une liste de jours `day` correspondant à une semaine. C'est donc ici que sont formaté l'affichage des jours.
+Comme dit précédemment, cette fonction va créer une liste de jours `day` correspondant à une semaine. C'est donc ici qu'est formaté l'affichage des jours.
 
 Par défaut khal ajoute manuellement un espace devant les chiffres pour des raisons d'affichages plus propre grâce à la méthode `rjust()`.
 
@@ -35,7 +35,7 @@ La page de documentation de la méthode rjust() nous indique que par défaut ell
 
 ## Résolution du problème
 
-Dans notre cas il est intéressant que la chaine de caractère fasse 2 caractères (pour des jours allant de '1' à '31') et pour notre problèmatique il faudrait remplacer l'espace qui est ajouter par défaut par un '0'. Ainsi les chiffres de '1' à '9' seraient de la forme '01' à '09'.
+Dans notre cas il est intéressant que la chaine de caractère fasse 2 caractères (pour des jours allant de '1' à '31') et pour répondre à notre problématique il faudrait remplacer l'espace, qui est ajouter par défaut, par un '0'. Ainsi les chiffres de '1' à '9' seraient de la forme '01' à '09'.
 
 Le code de la méthode `str_week` modifié serait le suivant :
 
@@ -63,7 +63,7 @@ def str_week(week, today, collection=None,
 
 ```
 
-Modifications :
+Modifications de l'affichage :
 
 
 ```python
@@ -103,21 +103,19 @@ févr. 27 28 29 30 31 01 02
 
 ## Mise en place d'une solution
 
-Notre objectif est de faire passer un paramètre dans le fichier de configuration afin de pouvoir personnaliser comme nous le souhaitons Khal.
+Notre objectif est de faire passer un paramètre dans le fichier de configuration afin de pouvoir personnaliser comme nous le souhaitons l'affichage des dates dans khal.
 
-Sur khal, la configuration se situe dans le fichier "settings/khal.spec". Les variables passées dans khal.spec sont récupérées depuis le fichier "controller.py". Dans ce cas là, afin de récuperer notre conf, il va falloir passer un argument supplémentaire dans la méthode verticalmonth() (qui est une méthode appelée dans le fichier controllers.py).
-
-khal.spec <-- controllers.py --vertical_month()--> calendar_display.py (str_week())
+Sur khal, la configuration se situe dans le fichier "settings/khal.spec". Les variables passées dans khal.spec sont récupérées (pour notre cas) depuis le fichier "controller.py". Dans ce cas là, afin de récupérer notre conf, il va falloir passer un argument supplémentaire à la méthode vertical_month() (qui est une méthode appelée dans le fichier controllers.py).
 
 Le nom de l'argument que nous passons à travers les méthodes est `date_format_view`.
 
-Principe du fonctionnement apporté :
+Principe des modification apportée :
 
 + Dans "khal.spec" celui ci sera présenté de la forme :
   ```python
   date_format_view = string(default='0')
   ```
-+ Il sera ensuite récuperé dans controllers.py, dans la méthode calendar() sous la forme de **ldate_format_view** :
++ Il sera ensuite récupéré dans controllers.py, dans la méthode calendar() sous la forme de **ldate_format_view** :
 
   ```python
   def calendar():
@@ -128,7 +126,6 @@ Principe du fonctionnement apporté :
       ldate_format_view=conf['locale']['date_format_view']
 
       [...]
-
   ```
 
 + Il sera ensuite passé en argument de la méthode vertical_month(), toujours dans controllers.calendar() :
@@ -151,14 +148,14 @@ Principe du fonctionnement apporté :
           date_format_view=ldate_format_views)
   ```
 
-+ Dans la méthode calendar_display.vertical_month() on le passe en argument de la méthode str_week()
++ Dans la méthode calendar_display.vertical_month() on la passe en argument de str_week()
 
   ```python
   strweek = str_week(week, today, collection, hmethod, default_color,
                                  multiple, color, highlight_event_days, locale, bold_for_light_color, date_format_view)
   ```
 
-+ Finalement il permettra de modifié l'affichage fait dans str_week() :
++ Finalement, dans str_week() il sera passé en tant que second argument des méthodes rjust() pour modifier l'affichage :
 
   ```python
   def str_week(week, today, collection=None,
