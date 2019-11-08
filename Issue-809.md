@@ -100,3 +100,86 @@ janv. 30 31 01 02 03 04 05
       20 21 22 23 24 25 26     
 févr. 27 28 29 30 31 01 02  
 ```
+
+## Mise en place d'une solution
+
+Notre objectif est de faire passer un paramètre dans le fichier de configuration afin de pouvoir personnaliser comme nous le souhaitons Khal.
+
+Sur khal, la configuration se situe dans le fichier "settings/khal.spec". Les variables passées dans khal.spec sont récupérées depuis le fichier "controller.py". Dans ce cas là, afin de récuperer notre conf, il va falloir passer un argument supplémentaire dans la méthode verticalmonth() (qui est une méthode appelée dans le fichier controllers.py).
+
+khal.spec <-- controllers.py --vertical_month()--> calendar_display.py (str_week())
+
+Le nom de l'argument que nous passons à travers les méthodes est `date_format_view`.
+
+Principe du fonctionnement apporté :
+
++ Dans "khal.spec" celui ci sera présenté de la forme :
+  ```python
+  date_format_view = string(default='0')
+  ```
++ Il sera ensuite récuperé dans controllers.py, dans la méthode calendar() sous la forme de **ldate_format_view** :
+
+  ```python
+  def calendar():
+      term_width, _ = get_terminal_size()
+      lwidth = 27 if conf['locale']['weeknumbers'] == 'right' else 25
+      rwidth = term_width - lwidth - 4
+
+      ldate_format_view=conf['locale']['date_format_view']
+
+      [...]
+
+  ```
+
++ Il sera ensuite passé en argument de la méthode vertical_month(), toujours dans controllers.calendar() :
+
+  ```python
+  calendar_column = calendar_display.vertical_month(
+          month=start.month,
+          year=start.year,
+          count=max(3, (end.year - start.year) * 12 + end.month - start.month + 1),
+          firstweekday=firstweekday, weeknumber=weeknumber,
+          monthdisplay=monthdisplay,
+          collection=collection,
+          hmethod=hmethod,
+          default_color=default_color,
+          multiple=multiple,
+          color=color,
+          highlight_event_days=highlight_event_days,
+          locale=locale,
+          bold_for_light_color=bold_for_light_color,
+          date_format_view=ldate_format_views)
+  ```
+
++ Dans la méthode calendar_display.vertical_month() on le passe en argument de la méthode str_week()
+
+  ```python
+  strweek = str_week(week, today, collection, hmethod, default_color,
+                                 multiple, color, highlight_event_days, locale, bold_for_light_color, date_format_view)
+  ```
+
++ Finalement il permettra de modifié l'affichage fait dans str_week() :
+
+  ```python
+  def str_week(week, today, collection=None,
+               hmethod=None, default_color=None, multiple=None, color=None,
+               highlight_event_days=False, locale=None, bold_for_light_color=True, date_format_view=" "):
+
+      #date_format_view
+      strweek = ''
+      for day in week:
+          if day == today:
+              day = style(str(day.day).rjust(2, date_format_view), reverse=True)
+          elif highlight_event_days:
+              devents = list(collection.get_calendars_on(day))
+              if len(devents) > 0:
+                  day = str_highlight_day(day, devents, hmethod, default_color,
+                                          multiple, color, bold_for_light_color, collection)
+              else:
+                  day = str(day.day).rjust(2, date_format_view)
+          else:
+              day = str(day.day).rjust(2, date_format_view)
+          strweek = strweek + day + ' '
+      return strweek
+
+  ```
