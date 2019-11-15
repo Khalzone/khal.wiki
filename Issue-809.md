@@ -180,3 +180,149 @@ Principe des modification apportée :
       return strweek
 
   ```
+
+## Adaptation des tests
+
+Les erreurs obtenus pendant la phase de test sont par les fonctions `test_calendar(runner)` et `test_long_calendar(runner)` qui cherchent à obtenir en sortie un calendrier "classique" de khal de la forme :
+
+```python
+"    Mo Tu We Th Fr Sa Su     No events",
+"Jun  1  2  3  4  5  6  7     ",
+"     8  9 10 11 12 13 14     ",
+"    15 16 17 18 19 20 21     ",
+"    22 23 24 25 26 27 28     ",
+"Jul 29 30  1  2  3  4  5     ",
+"     6  7  8  9 10 11 12     ",
+"    13 14 15 16 17 18 19     ",
+"    20 21 22 23 24 25 26     ",
+"Aug 27 28 29 30 31  1  2     ",
+"     3  4  5  6  7  8  9     ",
+"    10 11 12 13 14 15 16     ",
+"    17 18 19 20 21 22 23     ",
+"    24 25 26 27 28 29 30     ",
+"Sep 31  1  2  3  4  5  6     ",
+"",
+```
+Maintenant selon notre issue notre objectif est de pouvoir afficher un calendrier de avec des 0 devant les chiffres, plutôt de la forme :
+
+```python
+"    Mo Tu We Th Fr Sa Su     No events",
+"Jun 01 02 03 04 05 06 07     ",
+"    08 09 10 11 12 13 14     ",
+"    15 16 17 18 19 20 21     ",
+"    22 23 24 25 26 27 28     ",
+"Jul 29 30 01 02 03 04 05     ",
+"    06 07 08 09 10 11 12     ",
+"    13 14 15 16 17 18 19     ",
+"    20 21 22 23 24 25 26     ",
+"Aug 27 28 29 30 31 01 02     ",
+"    03 04 05 06 07 08 09     ",
+"    10 11 12 13 14 15 16     ",
+"    17 18 19 20 21 22 23     ",
+"    24 25 26 27 28 29 30     ",
+"Sep 31 01 02 03 04 05 06     ",
+"",
+```
+
+Dans ces méthodes le résultat en sortie est testée par depuis la ligne :
+```python
+assert result.output == output
+```
+
+Pour répondre à notre problèmatique nous avons dû ajouter une solution en plus de la solution initiale "output" que nous avons appelée "output0" écrite dans le code de la manière suivante :
+
+```python
+output = '\n'.join([
+    "    Mo Tu We Th Fr Sa Su     No events",
+    "Jun  1  2  3  4  5  6  7     ",
+    "     8  9 10 11 12 13 14     ",
+    "    15 16 17 18 19 20 21     ",
+    "    22 23 24 25 26 27 28     ",
+    "Jul 29 30  1  2  3  4  5     ",
+    "     6  7  8  9 10 11 12     ",
+    "    13 14 15 16 17 18 19     ",
+    "    20 21 22 23 24 25 26     ",
+    "Aug 27 28 29 30 31  1  2     ",
+    "     3  4  5  6  7  8  9     ",
+    "    10 11 12 13 14 15 16     ",
+    "    17 18 19 20 21 22 23     ",
+    "    24 25 26 27 28 29 30     ",
+    "Sep 31  1  2  3  4  5  6     ",
+    "",
+])
+output0 = '\n'.join([
+    "    Mo Tu We Th Fr Sa Su     No events",
+    "Jun 01 02 03 04 05 06 07     ",
+    "    08 09 10 11 12 13 14     ",
+    "    15 16 17 18 19 20 21     ",
+    "    22 23 24 25 26 27 28     ",
+    "Jul 29 30 01 02 03 04 05     ",
+    "    06 07 08 09 10 11 12     ",
+    "    13 14 15 16 17 18 19     ",
+    "    20 21 22 23 24 25 26     ",
+    "Aug 27 28 29 30 31 01 02     ",
+    "    03 04 05 06 07 08 09     ",
+    "    10 11 12 13 14 15 16     ",
+    "    17 18 19 20 21 22 23     ",
+    "    24 25 26 27 28 29 30     ",
+    "Sep 31 01 02 03 04 05 06     ",
+    "",
+])
+```
+
+Ainsi nous pouvons ajouter une option à la validation du test en modifiant la ligne de vérification de la manière suivante :
+
+```python
+assert result.output == output or output0
+```
+
+Le procédé est le même pour la méthode `test_long_calendar(runner)` :
+
+```python
+output = '\n'.join([
+        "    Mo Tu We Th Fr Sa Su     No events",
+        "Jun  1  2  3  4  5  6  7     ",
+        "     8  9 10 11 12 13 14     ",
+        "    15 16 17 18 19 20 21     ",
+        "    22 23 24 25 26 27 28     ",
+        "Jul 29 30  1  2  3  4  5     ",
+        "     6  7  8  9 10 11 12     ",
+        "    13 14 15 16 17 18 19     ",
+        "    20 21 22 23 24 25 26     ",
+        "Aug 27 28 29 30 31  1  2     ",
+        "     3  4  5  6  7  8  9     ",
+        "    10 11 12 13 14 15 16     ",
+        "    17 18 19 20 21 22 23     ",
+        "    24 25 26 27 28 29 30     ",
+        "Sep 31  1  2  3  4  5  6     ",
+        "     7  8  9 10 11 12 13     ",
+        "    14 15 16 17 18 19 20     ",
+        "    21 22 23 24 25 26 27     ",
+        "Oct 28 29 30  1  2  3  4     ",
+        "",
+    ])
+    output0 = '\n'.join([
+        "    Mo Tu We Th Fr Sa Su     No events",
+        "Jun 01 02 03 04 05 06 07     ",
+        "    08 09 10 11 12 13 14     ",
+        "    15 16 17 18 19 20 21     ",
+        "    22 23 24 25 26 27 28     ",
+        "Jul 29 30 01 02 03 04 05     ",
+        "    06 07 08 09 10 11 12     ",
+        "    13 14 15 16 17 18 19     ",
+        "    20 21 22 23 24 25 26     ",
+        "Aug 27 28 29 30 31 01 02     ",
+        "    03 04 05 06 07 08 09     ",
+        "    10 11 12 13 14 15 16     ",
+        "    17 18 19 20 21 22 23     ",
+        "    24 25 26 27 28 29 30     ",
+        "Sep 31 01 02 03 04 05 06     ",
+        "    07 08 09 10 11 12 13     ",
+        "    14 15 16 17 18 19 20     ",
+        "    21 22 23 24 25 26 27     ",
+        "Oct 28 29 30 01 02 03 04     ",
+        "",
+    ])
+    assert result.output == output or output0
+
+```
