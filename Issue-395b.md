@@ -3,7 +3,7 @@
 ## Préparation de la suite
 
 **khal/ui/widget.py**
-La modificication  des lignes suivantes permet de modifier les couleurs
+La modification  des lignes suivantes permet de modifier les couleurs
 
 class Choice(urwid.PopUpLauncher):
 
@@ -78,9 +78,16 @@ class FocusLineBoxColor(urwid.WidgetDecoration, urwid.WidgetWrap):
 
 class FocusLineBoxTop(urwid.WidgetDecoration, urwid.WidgetWrap):
 
+
+
     673 
     - urwid.WidgetWrap.__init__(self, self._all)
     + urwid.WidgetWrap.__init__(self, urwid.AttrMap(self._all, 'alert'))
     673
     - urwid.WidgetDecoration.__init__(self, widget)
     + urwid.WidgetDecoration.__init__(self, urwid.AttrMap(widget, 'alert'))
+
+
+## Recherche
+
+git blame khal/ui/colors.py
