@@ -1,21 +1,8 @@
 Changement des couleurs de ikhal à travers le fichier de config
 ---------------------------------------------------------------
 
-
-
-Ajout de deux themes de couleur 
--------------------------------
-
-
-
 ikhal interface text and highlight same color #395
 https://github.com/pimutils/khal/issues/395
-
-
-
-
-
-
 
 
 **[#705](https://github.com/pimutils/khal/issues/705)**
@@ -70,15 +57,12 @@ les couleurs définies ne sont pas impactées par le choix de thème de couleur 
 ![](http://pidie.pizzacoca.fr/redmine/attachments/download/229/mode_256couleurs.jpeg)
 
 
-### Interrogations pour l'instant restées sans réponses.
+### Questions posées
 
-> cohérence avec l'orientation de khal ? (introspection en cours sur une autre rendu graphique que urwid.
-> Il existe des parametres non utilisés 
-> Pas de retour des mainteneurs au sujet des couleurs.
+* cohérence avec l'orientation de khal ? 
+* Il existe des parametres non utilisés 
 
-Un premier proof of concept a été proposé aux mainteneurs plutot que de bouffer du temps dessus.
-
-### Doc
+### nOTES
 
 * **khal/settings/khal.spec** définit les themes disponibles dans
 **khal/ui/colors.py** et désigne celui utilisé par défaut.
@@ -86,7 +70,6 @@ Un premier proof of concept a été proposé aux mainteneurs plutot que de bouff
 * Un nouveau theme  _colors256_ à khal/ui/colors.py en utilisant le
 [codage xterm](https://jonasjacek.github.io/colors/) compatible avec
 [urwid](http://urwid.org/) , le moteur de rendu.
-
 
 **khal/ui/__init__.py** contient  les fonctions apellant urwid ainsi qu'un
 descriptif en ASCCI-art de l'interface.
