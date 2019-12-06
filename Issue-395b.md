@@ -1,4 +1,5 @@
-
+Affichage et couleurs dans khal
+-------------------------------
 
 ## Préparation de la suite
 
@@ -16,17 +17,19 @@ class ChoiceList(urwid.WidgetWrap):
     urwid.WidgetWrap.__init__(self, urwid.AttrMap(fill, 'popupbg'))
     urwid.WidgetWrap.__init__(self, urwid.AttrMap(fill, 'alert'))
 
-Coquille dans la désignation de la variable de couleur
-"editfc" ou "edit focused" ? ne serait-il pas pertinent de n'en utiliser qu'une ?
+Coquille dans la désignation de la variable de couleur "editfc" ou "edit
+focused" ? ne serait-il pas pertinent de n'en utiliser qu'une ?
 
     395
-    - self._original_widget = urwid.AttrMap(EditWidget(*args, **kwargs), 'edit', 'editf')
-    + self._original_widget = urwid.AttrMap(EditWidget(*args, **kwargs), 'edit', 'edit focused')
+    - self._original_widget = urwid.AttrMap(EditWidget(*args, **kwargs),
+    'edit', 'editf')
+    + self._original_widget = urwid.AttrMap(EditWidget(*args, **kwargs),
+    'edit', 'edit focused')
 
 ## Sans impact
 
-La modification des lignes suivantes ne semble pas avoir d'impact
-(modification du parametre de couleur ou introduction de set_attr_map()
+La modification des lignes suivantes ne semble pas avoir d'impact (modification
+du parametre de couleur ou introduction de set_attr_map()
 
 **khal/ui/widgets.py**
 class ValidatedEdit(urwid.WidgetWrap):
@@ -36,25 +39,30 @@ class ValidatedEdit(urwid.WidgetWrap):
 
  class DurationWidget(urwid.WidgetWrap):
 
-    495 urwid.WidgetWrap.__init__(self, urwid.AttrMap(self.columns, 'theme color'))
+    495 urwid.WidgetWrap.__init__(self, urwid.AttrMap(self.columns,
+    'theme color'))
 
 class AlarmsEditor(urwid.WidgetWrap):
 
-    529 urwid.WidgetWrap.__init__(self, urwid.AttrMap(self.columns, 'theme color'))
+    529 urwid.WidgetWrap.__init__(self, urwid.AttrMap(self.columns,
+    'theme color'))
 
 class AlarmsEditor(urwid.WidgetWrap):
 
-    547 urwid.WidgetWrap.__init__(self, urwid.AttrMap(self.pile, 'theme color'))
+    547 urwid.WidgetWrap.__init__(self, urwid.AttrMap(self.pile, 'theme
+    color'))
 
 class FocusLineBoxWidth(urwid.WidgetDecoration, urwid.WidgetWrap):
 
-    608 urwid.WidgetDecoration.__init__(self, urwid.AttrMap(widget, 'alert- for what ?-'))
+    608 urwid.WidgetDecoration.__init__(self, urwid.AttrMap(widget, 'alert-
+    for what ?-'))
     609 urwid.WidgetWrap.__init__(self, urwid.AttrMap(self._all, 'for what ?'))
 
-    614 self._all.contents[0] = (self._topline_focus, ('pack- for what ?-', None))
-    615 inner.contents[0] = (self._vline_focus, ('given- for what ?-', 1, False))
-    616 inner.contents[2] = (self._vline_focus, ('given- for what ?-', 1, False))
-    617 self._all.contents[2] = (self._bottomline_focus, ('pack- for what ?-', None))
+    614 self._all.contents[0] = (self._topline_focus, ('pack- for what ?-',
+    None)) 615 inner.contents[0] = (self._vline_focus, ('given- for what ?-',
+    1, False)) 616 inner.contents[2] = (self._vline_focus, ('given- for what
+    ?-', 1, False)) 617 self._all.contents[2] = (self._bottomline_focus,
+    ('pack- for what ?-', None))
 
 class FocusLineBoxColor(urwid.WidgetDecoration, urwid.WidgetWrap):
 

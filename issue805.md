@@ -1,18 +1,18 @@
-Issue 805
----------
+Issue 805: Définir des durées d'évènement par défaut
+----------------------------------------------------
 
 ## Étude préliminaire à l'implémentation.
 
 La modification soit être fait dans plusieurs fichiers ce que nous alors
-détailler ci dessous. 
+détailler ci dessous.
 
 ### la configuration
 
-L'idée est de permettre à l'utilisateur de choisir la durée par défaut des
-évènements de type `float` (actuellement une heure) et de type
-`loc`(actuellement une journée). La fonction nécessitant les paramètres se
-trouve dans le fichier `parse_datetime.py`. Dans le code de celle-ci, on voit
-bien que les paramètres sont au format `datetime.timedelta` 
+L'idée est de permettre à l'utilisateur de choisir la durée par défaut
+des évènements de type `float` (actuellement une heure) et de type
+`loc`(actuellement une journée). La fonction nécessitant les paramètres
+se trouve dans le fichier `parse_datetime.py`. Dans le code de celle-ci,
+on voit bien que les paramètres sont au format `datetime.timedelta`.
 
 ```python
 def guessrangefstr(daterange, locale, adjust_reasonably=False,
@@ -21,9 +21,9 @@ def guessrangefstr(daterange, locale, adjust_reasonably=False,
                    ):
 ```
 
-L'idée serait donc d'ajouter dans le fichier de spécification des éléments de
-configuration `settings/khal.spec` deux lignes pour définir les valeurs par
-défaut.
+L'idée serait donc d'ajouter dans le fichier de spécification des éléments
+de configuration `settings/khal.spec` deux lignes pour définir les valeurs
+par défaut.
 
 Les fichiers à modifier seraient donc : 
 
@@ -34,20 +34,20 @@ Les fichiers à modifier seraient donc :
 
 ### Modification de la fonction guessrangefstr()
 
-Comme nous l'avons vu plus haut, la fonction à modifier pour prendre en compte
-les paramètres demandés. Problèmes cependant : cette fonction n'as pas accès au
-dictionnaire reprenant l'ensemble de la configuration, et ce n'est pas
-nécessaire à son fonctionnement.
+Comme nous l'avons vu plus haut, la fonction à modifier pour prendre en
+compte les paramètres demandés. Problèmes cependant : cette fonction
+n'as pas accès au dictionnaire reprenant l'ensemble de la configuration,
+et ce n'est pas nécessaire à son fonctionnement.
 
 Il va donc falloir rendre donc les paramètres disponibles depuis `_get_cli()`
-jusqu'à `guessrangefstr()`
+jusqu'à `guessrangefstr()`.
 
 ## Implémentation
 
 ### Configuration
 
 Le module Python `ConfigObj` facilite grandement le travail. Rajouter nos
-paramètre se fait dans `settings/khal.spec` comme ci-dessous : 
+paramètre se fait dans `settings/khal.spec` comme ci-dessous :
 
 ```python
 # Define the defaut duration for an allday event
@@ -71,12 +71,12 @@ que se soir forcément des jours entiers
 
 Le dictionnaire de configuration est transmit depuis `cli.new()` à
 `new_from_str()`. Lors de la création d'un événement celle-ci appelle
-`parse_datetime.eventinfofstr()` mais sans le dictionnaire `conf` en paramètre.
-Il faut dire que ce serait charge inutilement notre fonction. Nous lui rajoutons
-donc seulement nos deux paramètres.
+`parse_datetime.eventinfofstr()` mais sans le dictionnaire `conf`
+en paramètre.  Il faut dire que ce serait charge inutilement notre
+fonction. Nous lui rajoutons donc seulement nos deux paramètres.
 
-De là il suffit de les donner en paramètres de la fonction `guessrangefstr()` en
-la modifiant cone suit :
+De là il suffit de les donner en paramètres de la fonction `guessrangefstr()`
+en la modifiant cone suit :
 
 ```python
 def guessrangefstr(daterange, locale,

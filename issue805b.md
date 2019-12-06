@@ -1,8 +1,8 @@
-Issue 805b
-----------
+Issue 805b: Choix de la durée par défaut pour chaque calendrier
+---------------------------------------------------------------
 
-Modification de l'issue805 pour permettre de définir des temps par défaut pour
-chacun des calendriers définis dans la configuration de khal.
+Modification de l'issue805 pour permettre de définir des temps par défaut
+pour chacun des calendriers définis dans la configuration de khal.
 
 ## Implémentation
 
@@ -70,9 +70,9 @@ def new_from_string(collection, calendar_name, conf, info, location=None,
 J'ai remarqué que lors de l'appel de la méthode ```config_checks()```, les
 calendriers de ```type = discover``` subissaient un traitement différent.
 Ils obtiennent des valeurs par défaut écrites en dur en non pas lues dans le
-fichier de configuration. Je n'ai pas bien compris la portée des calendriers de
-type ```discover``` pour l'instant mais il me semble intéressant pour une
-question de cohérence de définir les valeurs par défaut dans cette
+fichier de configuration. Je n'ai pas bien compris la portée des calendriers
+de type ```discover``` pour l'instant mais il me semble intéressant pour
+une question de cohérence de définir les valeurs par défaut dans cette
 section également.
 
 ```python

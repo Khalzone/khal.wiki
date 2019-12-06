@@ -1,4 +1,5 @@
-# Issue 860
+Issue 860: Erreurs aléatoires pendant les tests
+-----------------------------------------------
 
 Étrangement, des erreurs sont retournées aléatoirement concernant le
 `khal/khalendar_test.py`. Cette erreur a déjà été rencontrée sur le
@@ -131,3 +132,5 @@ Encore une fois, tout à l'air de bien se dérouler... Reconstruisons le
 tout depuis les sources...
 
 #### Construction depuis les sources
+
+( en cours... )

@@ -1,8 +1,8 @@
-Issue 876
----------
+Issue 876: "Cannot fin timezone" on import
+------------------------------------------
 
 Lors de l'importation d'un fichier `.ics` avec un champs `TZID` ayant comme
-valeur `New Zealand Standard Time`, un message de type `warning` apparait.
+valeur `New Zealand Standard Time`, un message de type `warning` apparaît.
 
 ## Reproduction
 
@@ -51,10 +51,10 @@ warning: Cannot find timezone `Pacific/Auckland` in .ics file, this could be a b
 
 ### cheminement dans le code source
 
- Après acoir parcouru le code source de `khal`, j'ai repéré la fonction qui
- envoie le message d'alerte : `ics_from_list()` dans le fichier `icalendar.py`.
- Cette fonction affiche effectivement le message incriminé, en insérant un point
- d'arrêt à l'aide d'`ipdb`, j'ai isolé cette portion de code responsable :
+Après avoir parcouru le code source de `khal`, j'ai repéré la fonction qui
+envoie le message d'alerte : `ics_from_list()` dans le fichier `icalendar.py`.
+Cette fonction affiche effectivement le message incriminé, en insérant un point
+d'arrêt à l'aide d'`ipdb`, j'ai isolé cette portion de code responsable :
 
 ```python
 for tzid in needed_tz:
@@ -66,20 +66,21 @@ for tzid in needed_tz:
                 'please report this issue at http://github.com/pimutils/khal/.'.format(tzid))
 ```
 
-Celle-ci compare les fuseaux horaires contenu dans le fichier ics à importer et
-les données de celui-ci parsées par le module `icalendar`.
+Celle-ci compare les fuseaux horaires contenus dans le fichier ics à importer
+et les données de celui-ci parsées par le module `icalendar`.
 
 ### Identification du problème
 
-Ce n'est pas du côté du code à proprement parler, mais du côté des format de
-fuseau horaire. Il s'avère au'il existe deux format de base de données :
+Ce n'est pas du côté du code à proprement parler, mais du côté des formats
+de fuseau horaire. Il s'avère au'il existe deux format de base de données :
 
  - le premier utilisé par Microsoft Windows
  - le second aopéle Olson sous le format `<Continent>/<ville>`
 
 Il s'avère que `New Zealand Standard Time` est la version Olson de
-`Pacific/Auckland`. En fouillant un peu dans le code d'`icalendar`, j'ai trouvé
-un objet `windows_to_olson`. Avec l'aide d'`ipython` j'ai pu l'inspecter :
+`Pacific/Auckland`. En fouillant un peu dans le code d'`icalendar`, j'ai
+trouvé un objet `windows_to_olson`. Avec l'aide d'`ipython` j'ai pu
+l'inspecter :
 
 ```ipython
 In [1]: from icalendar import windows_to_olson
