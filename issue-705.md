@@ -23,7 +23,7 @@ _Une documentation plus propre peut etre une solution_
 
 L'idée est d'avoir un theme aux couleurs non influencées par le thème de couleur de la console
 
-![modes couleur](https://cloud.aquilenet.fr/index.php/apps/files_sharing/publicpreview/gAocQQHGx7TKxkB?x=1358&y=314&a=true&file=modes_couleur.jpeg&scalingup=0)
+![modes couleur](https://cloud.aquilenet.fr/index.php/core/preview?fileId=774800&x=1366&y=768&a=true
 
 * Avantages
 > Possibilité d'identifier les lignes non colorées
