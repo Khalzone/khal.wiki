@@ -58,6 +58,10 @@ les couleurs définies ne sont pas impactées par le choix de thème de couleur 
 
 ### Notes
 
+* Pas mal de modifs sur trois fichiers. Encore des incertitudes sur le code.
+* Trouver les éléments impactés par les 29 paramètres des thèmes de color.py
+
+
 * **khal/settings/khal.spec** définit les themes disponibles dans
 **khal/ui/colors.py** et désigne celui utilisé par défaut.
 
@@ -176,7 +180,3 @@ git blame khal/ui/colors.py
 
 
 
-### Points durs
-
-* Pas mal de modifs sur trois fichiers. Encore des incertitudes sur le code.
-* Trouver les éléments impactés par les 29 paramètres des thèmes de color.py
