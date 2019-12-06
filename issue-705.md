@@ -1,13 +1,7 @@
 Changement des couleurs de ikhal à travers le fichier de config
 ---------------------------------------------------------------
 
-ikhal interface text and highlight same color #395
-https://github.com/pimutils/khal/issues/395
-
-
-**[#705](https://github.com/pimutils/khal/issues/705)**
-
-## Situation
+**https://github.com/pimutils/khal/issues/705**
 
 Les schémas de couleurs ne donnent pas satisfaction.
 
