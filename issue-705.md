@@ -25,7 +25,7 @@ L'idée est de permettre aux utilisateurs
 * de modifier 3 à 5 couleurs seulement pour avoir un theme
 * Que ces couleurs ne soient pas modifiées par le changement de theme des terminaux (on envoie à urwid des valeurs hexa et non des noms de couleur en str)
 
-(N.B. on pourrait envosager un theme 256 couleurs afin d'avoir une maitrise plus fine des couleurs souhaitées pour les terminaux compatibles.)
+(N.B. on pourrait envisager un theme 256 couleurs afin d'avoir une maitrise plus fine des couleurs souhaitées pour les terminaux compatibles.)
 
 Pour ceci on prévoit de faire un proof of concept afin de le soumettre aux mainteneurs avant de passer du temps dessus.
 
