@@ -1,6 +1,23 @@
 Changement des couleurs de ikhal à travers le fichier de config
 ---------------------------------------------------------------
 
+
+
+Ajout de deux themes de couleur 
+-------------------------------
+
+
+
+ikhal interface text and highlight same color #395
+https://github.com/pimutils/khal/issues/395
+
+
+
+
+
+
+
+
 **[#705](https://github.com/pimutils/khal/issues/705)**
 
 ## Situation
@@ -25,32 +42,36 @@ _Une documentation plus propre peut etre une solution_
 
 ## Contribution envisagée
 
-### Ajout d'un theme incluant des variables en code 256 couleurs
+### Documentation
 
-L'idée est de permettre aux utilisateurs
-* de modifier 3 à 5 couleurs seulement pour avoir un theme
-* Que ces couleurs ne soient pas modifiées par le changement de thème des
-terminaux (on envoie à urwid des valeurs hexa et non des noms de couleur
-en str)
+Ajouter d'un asciiart pour aider à la compréhension. des parametres de couleurs et leur impact dans ikhal.
+* Dans le fichier de configuration pour les utilisateurs.  
+* Dans le source colors.py pour les contributeurs.  
 
-(N.B. on pourrait envisager un theme 256 couleurs afin d'avoir une maitrise
-plus fine des couleurs souhaitées pour les terminaux compatibles.)
+### Paramètres pilotés
 
-Pour ceci on prévoit de faire un proof of concept afin de le soumettre aux
-mainteneurs avant de passer du temps dessus.
+Création de 3-4 parametres intermédiaires dont la valeur serait pilotée par le fichier de configuration. (cela parait peu interessant de lui demander de modifier les 29 parametres actuels)
 
-L'idée est d'avoir un theme aux couleurs non influencées par le thème de couleur de la console
+### Création de deux nouveaux thèmes
 
-![couleurs](https://cloud.aquilenet.fr/index.php/core/preview?fileId=774800&x=1366&y=768&a=true)
+Deux thèmes avec des parametres triés et classés (certains semblent exister en doublon, d'autres ne jamais être utilisés) 
 
-* Avantages
-> Possibilité d'identifier les lignes non colorées
-> Pouvoir modifier seulement 3 à 4 parametres pour avoir un theme cohérent
+#### Thème user
 
-* Inconvénient
-> Modification de couleur possible uniquement par les sources
+Ce thème remplace les valeurs nommées des couleurs par les 3-4 parametres indiqués dans le fichier de configuration.
 
-* Difficultés
+#### Thème 256-colors
+
+ce thème est plus lourdement modifié pour pouvoir transmettre des valeurs 256 couleurs à urwid.
+Les quatre variables sont associées à un code 256 couleurs.  
+L'utilisation d'un code 256 couleurs plutot qu'un nom de couleur entraine comportement différent d'urwid :
+les couleurs définies ne sont pas impactées par le choix de thème de couleur de console.
+
+![](http://pidie.pizzacoca.fr/redmine/attachments/download/229/mode_256couleurs.jpeg)
+
+
+### Interrogations pour l'instant restées sans réponses.
+
 > cohérence avec l'orientation de khal ? (introspection en cours sur une autre rendu graphique que urwid.
 > Il existe des parametres non utilisés 
 > Pas de retour des mainteneurs au sujet des couleurs.
@@ -81,24 +102,5 @@ urwid.AttrMap(self.pile, 'popupbg'))`
 
 ### Points durs
 
-Pas mal de modifs sur trois fichiers. Encore des incertitudes sur le code.
-
-Trouver les éléments impactés par les variables dans color.py
-* line header
-* default_color
-* bright
-* list
-* list focused
-* edit focused
-* button
-* button focused
-* weeknumber_right
-* weeknumber_left
-* alert
-* mark
-* frame focus
-* frame focus color
-* frame focus top
-* editfc
-* editbx
-* editcp
+* Pas mal de modifs sur trois fichiers. Encore des incertitudes sur le code.
+* Trouver les éléments impactés par les 29 paramètres des thèmes de color.py
