@@ -23,12 +23,11 @@ _Une documentation plus propre peut etre une solution_
 
 L'idée est d'avoir un theme aux couleurs non influencées par le thème de couleur de la console
 
-![couleurs](https://cloud.aquilenet.fr/index.php/core/preview?fileId=774800&x=1366&y=768&a=true)
+![couleurs](https://cloud.aquilenet.fr/index.php/core/preview?fileId=774800&x=1366&y=768&a=true)!
 
 * Avantages
 > Possibilité d'identifier les lignes non colorées
 > Pouvoir modifier seulement 3 à 4 parametres pour avoir un theme cohérent
-
 
 * Inconvénient
 > Modification de couleur possible uniquement par les sources
@@ -39,7 +38,6 @@ L'idée est d'avoir un theme aux couleurs non influencées par le thème de coul
 > Pas de retour des mainteneurs au sujet des couleurs.
 
 Un premier proof of concept a été proposé aux mainteneurs plutot que de bouffer du temps dessus.
-
 
 ### Doc
 
