@@ -6,7 +6,8 @@ Khal est un programme de calendrier en ligne de commande et en TUI basé sur les
 
   [528acf42]: https://tools.ietf.org/html/rfc5545 "RFC"
 
-![img/screenshot_khal.png](khal)
+
+![khal](imgs/screenshot_khal.png)
 
 # Features
 
