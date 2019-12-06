@@ -56,7 +56,7 @@ les couleurs définies ne sont pas impactées par le choix de thème de couleur 
 * cohérence avec l'orientation de khal ? 
 * Il existe des parametres non utilisés 
 
-### nOTES
+### Notes
 
 * **khal/settings/khal.spec** définit les themes disponibles dans
 **khal/ui/colors.py** et désigne celui utilisé par défaut.
