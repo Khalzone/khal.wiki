@@ -29,13 +29,13 @@ Ajouter d'un asciiart pour aider à la compréhension. des parametres de couleur
 * Dans le fichier de configuration pour les utilisateurs.  
 * Dans le source colors.py pour les contributeurs.  
 
-### Paramètres pilotés
+### Paramètres intermédiaires
 
-Création de 3-4 parametres intermédiaires dont la valeur serait pilotée par le fichier de configuration. (cela parait peu interessant de lui demander de modifier les 29 parametres actuels)
+Création de 3-4 parametres intermédiaires dans le fichier de confifuration. (cela ne semble pas pertinent de demander aux utilisateurs s'interresser aux 29 paramètres actuels)
 
 ### Création de deux nouveaux thèmes
 
-Deux thèmes avec des parametres triés et classés (certains semblent exister en doublon, d'autres ne jamais être utilisés) 
+Deux thèmes avec des paramètres triés et classés (certains semblent être des doublons, d'autres ne jamais être utilisés) 
 
 #### Thème user
 
@@ -45,8 +45,9 @@ Ce thème remplace les valeurs nommées des couleurs par les 3-4 parametres indi
 
 ce thème est plus lourdement modifié pour pouvoir transmettre des valeurs 256 couleurs à urwid.
 Les quatre variables sont associées à un code 256 couleurs.  
-L'utilisation d'un code 256 couleurs plutot qu'un nom de couleur entraine comportement différent d'urwid :
+L'utilisation d'un code 256 couleurs plutot qu'un nom de couleur entraine un comportement différent d'urwid :
 les couleurs définies ne sont pas impactées par le choix de thème de couleur de console.
+Ce thème a pour avantage de pouvoir piloter finement les couleurs choisies et de pouvoir identifier les champs non colorés.
 
 ![](http://pidie.pizzacoca.fr/redmine/attachments/download/229/mode_256couleurs.jpeg)
 
@@ -60,7 +61,6 @@ les couleurs définies ne sont pas impactées par le choix de thème de couleur 
 
 * Pas mal de modifs sur trois fichiers. Encore des incertitudes sur le code.
 * Trouver les éléments impactés par les 29 paramètres des thèmes de color.py
-
 
 * **khal/settings/khal.spec** définit les themes disponibles dans
 **khal/ui/colors.py** et désigne celui utilisé par défaut.
