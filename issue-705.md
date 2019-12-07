@@ -49,7 +49,7 @@ L'utilisation d'un code 256 couleurs plutot qu'un nom de couleur entraine un com
 les couleurs définies ne sont pas impactées par le choix de thème de couleur de console.
 Ce thème a pour avantage de pouvoir piloter finement les couleurs choisies et de pouvoir identifier les champs non colorés.
 
-![](http://pidie.pizzacoca.fr/redmine/attachments/download/230/mode_256couleurs.jpeg)
+[[imgs/mode_256couleurs.jpeg]]
 
 ### Questions posées
 
