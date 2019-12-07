@@ -58,7 +58,7 @@ Recherche dans l'historique d'ou viennent ces parametres
 git blame khal/ui/colors.py
 
 
-### Notes
+## Notes de recherche en cours
 
 #### Mode 256 couleurs 
 
@@ -83,7 +83,6 @@ En l'enrichissant avec la fonction urwid.AttrMap() on peut appeler
 la couleur souhaitée : exemple : `urwid.WidgetWrap.__init__(self,
 urwid.AttrMap(self.pile, 'popupbg'))`
 
-## Notes de rechercher en cours
 
 **khal/ui/widget.py**
 
