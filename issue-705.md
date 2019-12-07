@@ -83,10 +83,11 @@ En l'enrichissant avec la fonction urwid.AttrMap() on peut appeler
 la couleur souhaitée : exemple : `urwid.WidgetWrap.__init__(self,
 urwid.AttrMap(self.pile, 'popupbg'))`
 
-## Préparation de la suite
+## Notes de rechercher en cours
 
 **khal/ui/widget.py**
-La modification  des lignes suivantes permet de modifier les couleurs
+
+Dans les classes pour modifier les couleurs
 
 class Choice(urwid.PopUpLauncher):
 
@@ -101,6 +102,7 @@ class ChoiceList(urwid.WidgetWrap):
 
 Coquille dans la désignation de la variable de couleur "editfc" ou "edit
 focused" ? ne serait-il pas pertinent de n'en utiliser qu'une ?
+Question posée au mainteneur.
 
     395
     - self._original_widget = urwid.AttrMap(EditWidget(*args, **kwargs),
@@ -110,7 +112,7 @@ focused" ? ne serait-il pas pertinent de n'en utiliser qu'une ?
 
 #### Sans impact
 
-La modification des lignes suivantes ne semble pas avoir d'impact (modification
+L'appel des méthodes dans les lignes suivantes ne semble pas avoir d'impact (modification
 du parametre de couleur ou introduction de set_attr_map()
 
 **khal/ui/widgets.py**
@@ -170,8 +172,3 @@ class FocusLineBoxTop(urwid.WidgetDecoration, urwid.WidgetWrap):
     673
     - urwid.WidgetDecoration.__init__(self, widget)
     + urwid.WidgetDecoration.__init__(self, urwid.AttrMap(widget, 'alert'))
-
-
-
-
-
