@@ -53,16 +53,19 @@ Ce thème a pour avantage de pouvoir piloter finement les couleurs choisies et d
 
 ### Questions posées
 
-* cohérence avec l'orientation de khal ? 
-* Il existe des parametres non utilisés 
+* concernant les parametres apparemment non  utilisés a été posée https://github.com/pimutils/khal/issues/705   
+Recherche dans l'historique d'ou viennent ces parametres
+git blame khal/ui/colors.py
+
 
 ### Notes
+
+#### Mode 256 couleurs 
 
 * Pas mal de modifs sur trois fichiers. Encore des incertitudes sur le code.
 * Trouver les éléments impactés par les 29 paramètres des thèmes de color.py
 
-* **khal/settings/khal.spec** définit les themes disponibles dans
-**khal/ui/colors.py** et désigne celui utilisé par défaut.
+* **khal/settings/khal.spec** définit les themes disponibles dans **khal/ui/colors.py** et désigne celui utilisé par défaut.
 
 * Un nouveau theme  _colors256_ à khal/ui/colors.py en utilisant le
 [codage xterm](https://jonasjacek.github.io/colors/) compatible avec
@@ -105,7 +108,7 @@ focused" ? ne serait-il pas pertinent de n'en utiliser qu'une ?
     + self._original_widget = urwid.AttrMap(EditWidget(*args, **kwargs),
     'edit', 'edit focused')
 
-## Sans impact
+#### Sans impact
 
 La modification des lignes suivantes ne semble pas avoir d'impact (modification
 du parametre de couleur ou introduction de set_attr_map()
@@ -145,10 +148,6 @@ class FocusLineBoxWidth(urwid.WidgetDecoration, urwid.WidgetWrap):
 
 class FocusLineBoxColor(urwid.WidgetDecoration, urwid.WidgetWrap):
 
-    636
-    643
-
-    654 - 655
     - urwid.WidgetWrap.__init__(self, self._all)
     - urwid.WidgetDecoration.__init__(self, widget)
     + urwid.WidgetWrap.__init__(self, urwid.AttrMap(self._all, 'alert'))
@@ -173,9 +172,6 @@ class FocusLineBoxTop(urwid.WidgetDecoration, urwid.WidgetWrap):
     + urwid.WidgetDecoration.__init__(self, urwid.AttrMap(widget, 'alert'))
 
 
-## Recherche
-
-git blame khal/ui/colors.py
 
 
 
