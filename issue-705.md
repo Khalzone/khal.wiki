@@ -58,7 +58,7 @@ Recherche dans l'historique d'ou viennent ces parametres
 git blame khal/ui/colors.py
 
 
-## Notes de recherche en cours
+## Notes de travail en cours
 
 #### Mode 256 couleurs 
 
