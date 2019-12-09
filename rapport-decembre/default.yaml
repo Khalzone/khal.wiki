@@ -1,0 +1,33 @@
+from: markdown
+
+to: pdf
+
+output-file: rapport-decembre.pdf
+
+input-files:
+  - ./rapport-decembre.md
+
+template: eisvogel
+
+metadata:
+  author:
+    - Yorick Barbanneau
+    - Florian Pizzacoca
+    - Axel Danguin
+    - Maxime Oçafrain
+    - Simon Crespeau
+  title: Rapport de projet
+  geometry: [top=1.5cm, bottom=3cm, left=3cm, right=3cm]
+  mainfont: DejaVu Serif
+  fontsize: 11pt
+  language: fr-FR
+  type: report
+  colorlinks: true
+
+table-of-contents: true
+
+highlight-style: zenburn
+
+variables:
+  # documentclass: scrartcl
+  documentclass: article
