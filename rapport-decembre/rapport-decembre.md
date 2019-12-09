@@ -376,8 +376,8 @@ Il reste encore à implémenter l'utilisation de cet objet dans le code de
 
 Pour certaines configurations, la gestion des couleurs par le moteur de rendu en console urwid provoque des incohérences d'affichage qui rendent l'utilisation de ikhal , l'interface de gestion d'évènements interactive pénible voire impossible (texte et fond de couleurs très proches).  
 1. Une première approche souhaitée par des utilisateurs est de corriger la couleur codée par défaut dans les source, ce que nous avons soumis en requête.    
-1. Une seconde approrche, proposée par le mainteneur est de rendre possible le réglage des couleurs par le fichier de configuration avec la création de paramètres intermédiaires (seulement 3 ou 4 au lieu des 29 actuels) et d'un nouveau thème de couleur.    
-1. Une troisième approche, compatible avec les deux premières, est de proposer également une gestion des couleurs par code décimal, ce qui aurait pour conséquence un comportement différent de urwid qui ne se réfèrerait plus aux thèmes de console utilisateur mais au code couleur (cf schéma). Un thème de couleur spécifique serait alors utilisé.
+1. Une autre possibilité, plus pérenne est proposée par le mainteneur est de rendre possible le réglage des couleurs par le fichier de configuration avec la création de paramètres intermédiaires (seulement 3 ou 4 au lieu des 29 actuels) et d'un nouveau thème de couleur.    
+1. Compatible avec les deux premières possibilité, une option est de proposer une gestion des couleurs par code décimal, ce qui aurait pour conséquence un comportement différent de urwid qui ne se réfèrerait plus aux thèmes de console utilisateur mais au code couleur (cf schéma). Un thème de couleur spécifique serait alors utilisé.
 
 
 #### Modifications
