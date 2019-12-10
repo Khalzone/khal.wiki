@@ -49,9 +49,9 @@ On voit que **vdirsyncer** stocke les informations synchronisées dans des
 dossiers locaux, au format `.ics` pour les calendiers, dans lesquels nous
 allons pouvoir interagir grâce à **khal**.
 
-**vdirsyncer** n'est donc pas indispensable pour utiliser **khal**. Cependant
-il offre un moyen extrêmement simple de synchroniser ses agendas avec un
-serveur distant.
+**vdirsyncer** n'est donc pas indispensable à l'utilisation de
+**khal**. Cependant il offre un moyen extrêmement simple de synchroniser
+ses agendas avec un serveur distant.
 
 ## Pourquoi avoir choisi ce projet ?
 
@@ -73,8 +73,8 @@ part importante de notre travail au sein de la licence.
 **Khal** est capable de:
 
 - Lire et écrire des évènements et des Icalendars dans un dossier.
-- Ajouter, modifier et supprimer rapidement et facilement des évènements,
-en ligne de commande et TUI.
+- Ajouter, modifier et supprimer simplement des évènements, en ligne de
+commande et TUI.
 
 **Khal** dépend de la version 3.4 ou supérieure de `python`. Il est
 accessible sur la majorité des systèmes d'exploitation à l'exception de
@@ -108,15 +108,6 @@ déc.  25 26 27 28 29 30  1     14:00-18:00 Rendez-vous Projet
        9 10 11 12 13 14 15     
       16 17 18 19 20 21 22     
       23 24 25 26 27 28 29     
-janv. 30 31  1  2  3  4  5     
-       6  7  8  9 10 11 12     
-      13 14 15 16 17 18 19     
-      20 21 22 23 24 25 26     
-févr. 27 28 29 30 31  1  2     
-       3  4  5  6  7  8  9     
-      10 11 12 13 14 15 16     
-      17 18 19 20 21 22 23     
-mars  24 25 26 27 28 29  1
 ```
 
 ## Organisation du travail
@@ -124,7 +115,7 @@ mars  24 25 26 27 28 29  1
 ### Dépôt git
 
 Nous avons rapidement créé une organisation sur Github:
-[Khalzone], (https://github.com/khalzone) dans laquelle nous sommes tous
+[Khalzone](https://github.com/khalzone), dans laquelle nous sommes tous
 devenus admistrateur. Nous y avons créé un fork du projet **Khal** que
 nous avons tous clôné en local, à partir duquel nous pouvons créer et
 travailler sur nos propres branches.
@@ -142,7 +133,7 @@ référer.
 ### Échanges
 
 Nous avons l'habitude de communiquer par mail et en messagerie instantanée
-via un cannal Discord.
+via un canal Discord.
 
 ## Contributions au projet **Khal**
 
