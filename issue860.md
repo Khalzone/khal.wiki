@@ -134,3 +134,18 @@ tout depuis les sources...
 #### Construction depuis les sources
 
 ( en cours... )
+
+## Difficultés
+
+Pour l'instant il est très difficile de construire un environnement de tests
+satisfaisant avec docker. Beaucoup d'erreurs différentes sont rencontrées selon
+les cas.
+
+- Impossible de gérer les versions différentes de `python` avec `pyenv`. (`tox`
+ne sait pas faire le lien avec `pyenv` dans le venv)
+- Les `py.test` renvoie une erreur `unsupported local setting`
+- Compiler les versions de `python` directement confronte à une absence de
+module SSL qui permettrait avec `tox` de télécharger les dépendances nécessaires
+à l'exéution des tests
+
+Pour l'instant, ce bug est mis de côté...
