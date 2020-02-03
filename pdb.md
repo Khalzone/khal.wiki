@@ -44,6 +44,8 @@ Une documentation plus complète est disponible
 
 Il existe aussi [pudb](https://pypi.org/project/pudb/) qui tourne ... avec urwid \o/
 
+taper **?** pour avoir les infos sur le scommandes
+
 
 ```python
 import pudb ; pu.db # pu.db est le breakpoint
