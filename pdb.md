@@ -44,7 +44,7 @@ Une documentation plus complète est disponible
 
 Il existe aussi [pudb](https://pypi.org/project/pudb/) qui tourne ... avec urwid \o/
 
-taper **?** pour avoir les infos sur le scommandes
+Taper **?** pour avoir les infos sur les commandes
 
 
 ```python
