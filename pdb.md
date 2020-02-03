@@ -38,3 +38,13 @@ actions via des commandes.
 
 Une documentation plus complète est disponible
 [ici](https://docs.python.org/3/library/pdb.html) en Anglais
+
+
+### Pudb
+
+Il existe aussi [pudb](https://pypi.org/project/pudb/) qui tourne en mode texte \o/
+
+
+```python
+import pudb ; pu.db
+```
