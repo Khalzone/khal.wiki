@@ -42,9 +42,9 @@ Une documentation plus complète est disponible
 
 ### Pudb
 
-Il existe aussi [pudb](https://pypi.org/project/pudb/) qui tourne en mode texte \o/
+Il existe aussi [pudb](https://pypi.org/project/pudb/) qui tourne ... avec urwid \o/
 
 
 ```python
-import pudb ; pu.db
+import pudb ; pu.db # pu.db est le breakpoint
 ```
