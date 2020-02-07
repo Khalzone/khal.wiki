@@ -38,3 +38,15 @@ actions via des commandes.
 
 Une documentation plus complète est disponible
 [ici](https://docs.python.org/3/library/pdb.html) en Anglais
+
+
+### Pudb
+
+Il existe aussi [pudb](https://pypi.org/project/pudb/) qui tourne ... avec urwid \o/
+
+Taper **?** pour avoir les infos sur les commandes
+
+
+```python
+import pudb ; pu.db # pu.db est le breakpoint
+```
