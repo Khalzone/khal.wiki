@@ -47,7 +47,7 @@ warning: Cannot find timezone `Pacific/Auckland` in .ics file, this could be a b
 [...]
 ```
 
-## Inversigation
+## Investigation
 
 ### cheminement dans le code source
 
@@ -103,4 +103,23 @@ def cal_from_ics(ics):
 [...]
 ```
 
+## Correction
 
+### Test
+
+Pour cette issue en particulier, il est possible de definir un test pour
+s'arrurer du bon fonctionnement de la methode. Il est nécessaire de créer un
+fichier `ics` à placer dans le répertoire `./ics/` contenant un événement avec un
+fuseau horaire au format Windows. L'exécution de la fonction `split_ics` ne
+devra retourner aucune alerte.
+
+Le fchier de text à modifier est `./tests/icalendar_test.py`. Il est tout à fait
+possible de récupérer les élément de log de la librairie `logging` directement
+dans notre test gràce à la fixture `caplog` :
+
+```python
+def test_windows_timezone(caplog):
+    [...]
+    for rec in caplog.records:
+        assert rec.levelname != "WARNING"
+```
