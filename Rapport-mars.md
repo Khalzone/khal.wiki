@@ -60,7 +60,7 @@ la maîtrise à l'utilisateur sur ses informations.
 
 ### Khal
 
-**Khal**, utilisable de manière autonome dasn un environnement local, est aussi
+**Khal**, utilisable de manière autonome dans un environnement local, est aussi
 capable de se synchroniser avec des serveurs CalDAV au travers de
 [**Vdirsyncer**](https://github.com/pimutils/vdirsyncer).
 
