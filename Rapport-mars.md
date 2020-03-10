@@ -33,11 +33,12 @@ d'optimiser les traitements.
 - **59 contributeurs**
 
 
-**Khal** n'est donc pas un très gros projet. Il est cependant développé et
+**Khal** n'est donc pas un très gros projet qui est toutefois développé et
 maintenu avec sérieux, rassemblant une communauté restreinte mais active
 et fidèle. **Khal** se voit de surcroît être implémenté dans divers
 modules pour d'autres logiciels tels que des gestionnaires de bureau ou
 barres de tâches.
+
 
 ## Communauté
 
