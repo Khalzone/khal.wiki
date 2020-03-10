@@ -76,11 +76,9 @@ dossiers locaux, au format `.ics` pour les calendiers.
 
 ## Dépôt git
 
-Nous avons rapidement créé une organisation sur Github:
-[Khalzone](https://github.com/khalzone), dans laquelle nous sommes tous
-devenus admistrateur. Nous y avons créé un fork du projet **Khal** que
-nous avons tous clôné en local, à partir duquel nous pouvons créer et
-travailler sur nos propres branches.
+Une organisation Khalzone a été créée sur Github :
+[Khalzone](https://github.com/khalzone) avec des droits mainteneurs équivalents pour chacun.
+Nous y avons créé un fork du projet **Khal**. Nos études ont été réalisées sur des branches de cette fourchette et c'est le master qui est proposé en pull request au projet principal.
 
 Lorque nous voulons faire des demandes d'intégration (ou *merge requests*),
 nous le faisons via **Khalzone**.
