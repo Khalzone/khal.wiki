@@ -1,76 +1,16 @@
 # Projet ADSILLH 2019/2020 - Rapport de décembre
 
-## Présentation du projet Khal
+# Présentation Khal
 
-### Quelques chiffres
+## Choix du projet
 
-**Khal**, c'est:
+Khal a été préféré en raison du langage accessible(python), de sa taille raisonnable, de l'accessibilité des mainteneurs, de sa philosophie (licence libre MIT, non développement pour windows) et de notre interet pour ses fonctionnalites.
 
-- [https://lostpackets.de/khal](https://lostpackets.de/khal)
-- [https://github.com/pimutils/khal](https://github.com/pimutils/khal)
-- Création du projet en **août 2014**
-- Un peu plus de **2000 commits**
-- **59 contributeurs**
-
-### Communauté
-
-**Khal** est un logiciel faisant partie de [pimutils](https://pimutils.org),
-une petite organisation regroupant actuellement quatre programmeurs et
-mainteneurs de projets voués à la gestion d'information personnelle telle
-que les contacts, les agendas, les todolists...
-
-**geier**, mainteneur principal du projet, est un neurophysicien (donc
-pas développeur professionnel) et travaille sur le logiciel pendant son
-temps libre.
-
-**Khal** n'est donc pas un très gros projet. Il est cependant développé et
-maintenu avec sérieux, rassemblant une communauté restreinte mais active
-et fidèle. **Khal** se voit de surcroît être implémenté dans divers
-modules pour d'autres logiciels tels que des gestionnaires de bureau ou
-barres de tâches, développés par la communauté.
-
-### Ecosystème
-
-Les programmes faisant partie de **pimutils** n'ont pas les mêmes buts,
-mais ont été pensé pour être chacun la pièce d'un écosystème laissant
-la maîtrise à l'utilisateur sur ses informations.
-
-![khal dans pimutils](img/pimutils.svg)
-
-### Khal
-
-**Khal** est donc un programme de **gestion d'agendas**
+**Khal** est un programme de **gestion d'agendas**
 en ligne de commande et TUI basé sur les standards de la
-[RFC 5545](https://tools.ietf.org/html/rfc5545) (Icalendars),
-capable de se synchroniser avec des serveurs CalDAV au travers de
-[**Vdirsyncer**](https://github.com/pimutils/vdirsyncer).
+[RFC 5545](https://tools.ietf.org/html/rfc5545) (Icalendars).
 
-#### Vdirsyncer
-
-On voit que **vdirsyncer** stocke les informations synchronisées dans des
-dossiers locaux, au format `.ics` pour les calendiers, dans lesquels nous
-allons pouvoir interagir grâce à **khal**.
-
-**vdirsyncer** n'est donc pas indispensable à l'utilisation de
-**khal**. Cependant il offre un moyen extrêmement simple de synchroniser
-ses agendas avec un serveur distant.
-
-## Pourquoi avoir choisi ce projet ?
-
-Étant un groupe plutôt disparate en terme d'expérience, et ce dans divers
-domaines (programmation python, communauté du logiciel libre, travail
-en équipe, ...), **Khal** s'est présenté comme le terrain idéal pour
-découvrir ensemble et s'aider mutuellement sur ces sujets, tout en évitant
-de s'imposer un projet trop conséquent.
-
-Aujourd'hui ce choix s'avère judicieux car il nous a permis en quelques
-semaines de découvrir et travailler sur des sujets tout à fait nouveaux pour
-chacun d'entre nous (tests unitaires, git, intégration continue, python, ...)
-
-Le choix du langage `python` a été aussi décisif car il constitue une
-part importante de notre travail au sein de la licence.
-
-## Fonctionnalités du logiciel
+## Fonctionnalités
 
 **Khal** est capable de:
 
@@ -85,7 +25,75 @@ Microsoft Windows.
 Les évènements sont enregistrés dans une base de données **SQLite** afin
 d'optimiser les traitements.
 
-### Les tests
+
+## Quelques chiffres
+
+- [https://lostpackets.de/khal](https://lostpackets.de/khal)
+- [https://github.com/pimutils/khal](https://github.com/pimutils/khal)
+- Création du projet en **août 2014**
+- Un peu plus de **2000 commits**
+- **59 contributeurs**
+
+
+**Khal** n'est donc pas un très gros projet. Il est cependant développé et
+maintenu avec sérieux, rassemblant une communauté restreinte mais active
+et fidèle. **Khal** se voit de surcroît être implémenté dans divers
+modules pour d'autres logiciels tels que des gestionnaires de bureau ou
+barres de tâches.
+
+## Communauté
+
+Khal fait partie de [pimutils](https://pimutils.org),
+une petite organisation regroupant actuellement quatre programmeurs et
+mainteneurs de projets voués à la gestion d'information personnelle telle
+que les contacts, les agendas, les todolists... 
+
+**geier** est le mainteneur principal du projet. Neurophysicien (donc
+pas développeur professionnel), il travaille sur le logiciel pendant son
+temps libre.
+
+## Ecosystème pimutils
+
+Les programmes faisant partie de **pimutils** n'ont pas les mêmes buts,
+mais ont été pensé pour être chacun la pièce d'un écosystème laissant
+la maîtrise à l'utilisateur sur ses informations.
+
+![khal dans pimutils](img/pimutils.svg)
+
+### Khal
+
+**Khal**, utilisable de manière autonome dasn un environnement local, est aussi
+capable de se synchroniser avec des serveurs CalDAV au travers de
+[**Vdirsyncer**](https://github.com/pimutils/vdirsyncer).
+
+### Vdirsyncer
+
+**Vdirsyncer** stocke les informations synchronisées dans des
+dossiers locaux, au format `.ics` pour les calendiers.
+
+
+
+# Organisation du travail
+
+## Dépôt git
+
+Nous avons rapidement créé une organisation sur Github:
+[Khalzone](https://github.com/khalzone), dans laquelle nous sommes tous
+devenus admistrateur. Nous y avons créé un fork du projet **Khal** que
+nous avons tous clôné en local, à partir duquel nous pouvons créer et
+travailler sur nos propres branches.
+
+Lorque nous voulons faire des demandes d'intégration (ou *merge requests*),
+nous le faisons via **Khalzone**.
+
+## Documentation
+
+Nous avons également créé un [wiki](https://github.com/khalzone/khal/wiki)
+sur notre dépôt. Il permet à chacun de documenter ses avancées et de
+centraliser les informations lorsque l'un d'entre nous a besoin de s'y
+référer.
+
+## Tests automatisés
 
 **Khal** est "livré" avec un ensemble de tests, destinés à vérifier le
 bon fonctionnement des différents objets et fonctions du logiciel. Les tests
@@ -95,7 +103,7 @@ compatibilité sont réalisés avec [`tox`][l_tox].
 [l_pytest]:https://pytest.org/en/latest/
 [l_tox]:https://tox.readthedocs.io/en/latest/
 
-## Exemple
+### Exemple
 
 Très simplement, voici comment se déroule un ajout d'évènement dans **khal**
 ainsi que l'affichage de ce dernier dans le terminal.
@@ -112,32 +120,13 @@ déc.  25 26 27 28 29 30  1     14:00-18:00 Rendez-vous Projet
       23 24 25 26 27 28 29     
 ```
 
-## Organisation du travail
 
-### Dépôt git
-
-Nous avons rapidement créé une organisation sur Github:
-[Khalzone](https://github.com/khalzone), dans laquelle nous sommes tous
-devenus admistrateur. Nous y avons créé un fork du projet **Khal** que
-nous avons tous clôné en local, à partir duquel nous pouvons créer et
-travailler sur nos propres branches.
-
-Lorque nous voulons faire des demandes d'intégration (ou *merge requests*),
-nous le faisons via **Khalzone**.
-
-### Documentation
-
-Nous avons également créé un [wiki](https://github.com/khalzone/khal/wiki)
-sur notre dépôt. Il permet à chacun de documenter ses avancées et de
-centraliser les informations lorsque l'un d'entre nous a besoin de s'y
-référer.
-
-### Échanges
+## Échanges
 
 Nous avons l'habitude de communiquer par mail et en messagerie instantanée
 via un canal Discord.
 
-## Contributions au projet **Khal**
+# Contributions au projet **Khal**
 
 Dans le reste du document, nous pourrons utiliser le mot anglais
 **issue**. C'est un terme générique qui n'a pas de traduction équivalente
@@ -145,13 +134,13 @@ en français mais qui peut regrouper diverses formes de retours d'expériences
 faits par des utilisateurs à la communauté autour du logiciel. (Rapports
 de bugs, demandes d'ajout de fonctionnalité,...)
 
-#### Légende des contributions
+### Légende des contributions
 
 | Code fonctionnel | Passe les tests | Demande d'intégration effectuée | Demande Acceptée! |
 |:----------------:|:---------------:|:-------------------------------:|:-----------------:|
 |![](img/bk_star.svg){width=20px}|![](img/be_star.svg){width=20px}|![](img/be_star.svg){width=20px}|![](img/gn_star.svg){width=20px}|
 
-#### Liste des contributions en cours
+### Liste des contributions en cours
 
 | Issue | Objet | Avancée |
 |-------|-------|---------|
@@ -178,7 +167,7 @@ de bugs, demandes d'ajout de fonctionnalité,...)
 [w_395-633]:https://github.com/Khalzone/khal/wiki/issue-395-&-633
 [w_705]:https://github.com/khalzone/khal/wiki/issue-705
 
-### Issue 805: Durée d'un évènement par défaut
+## Issue 805: Durée d'un évènement par défaut
 
 - [Issue][l_805]
 - [Wiki][w_805]
@@ -187,7 +176,7 @@ Nous avons commencé par travailler tous ensemble sur une [demande
 d'ajout](https://github.com/pimutils/khal/issues/805) de fonctionnalité:
 définir des durées d'évènement par défaut.
 
-#### Situation de départ
+### Situation de départ
 
 Il existe deux types d'évènements dans khal (mais c'est aussi le cas pour
 de nombreux autres systèmes de gestion d'évènements par agenda):
@@ -200,7 +189,7 @@ de nombreux autres systèmes de gestion d'évènements par agenda):
 L'idée est donc de fournir aux utilisateurs un moyen de régler eux-mêmes
 cette valeur, via le fichier de configuration de **khal**.
 
-#### Modifications
+### Modifications
 
 Il a donc fallu faire les modifications nécessaires pour permettre l'ajout des
 deux options nécessaires dans le fichier de configuration. Ce sont leur valeur
@@ -215,12 +204,12 @@ default_event_duration = '1h30m'
 default_day_event_duration = '3d'
 ```
 
-#### État de la modification
+### État de la modification
 
 La demande de fusion a été validée par le mainteneur principal du projet
 khal le **9 novembre 2019**.
 
-#### Remarques
+### Remarques
 
 Nous avons tous travaillé sur cette première implémentation, ce qui nous
 a permis de nous connaître, d'échanger et de découvrir le logiciel tous
@@ -230,7 +219,7 @@ Les modifications qui suivent sont le résultat de tâches que nous nous
 sommes attribuées de façon plus personnelle, tout en restant en lien et
 en communication globale.
 
-### Issue 805b: Durée par défaut d'un évènement, pour chaque agenda
+## Issue 805b: Durée par défaut d'un évènement, pour chaque agenda
 
 - [Issue][l_805]
 - [Wiki][w_805b]
@@ -240,7 +229,7 @@ pour l'ensemble de la configuration. Mais **khal** étant destiné à gérer
 plusieurs agendas, il nous semble pertinent de pouvoir définir une durée
 par défaut pouvant être différente pour chaque agenda.
 
-#### Modifications
+### Modifications
 
 Il a fallu faire en sorte que les définitions de durée par défaut se
 fassent désormais dans la partie qui correspond à chaque agenda et non
@@ -263,24 +252,24 @@ plus dans les valeurs par défaut du programme.
   default_event_duration = '1h30m'
 ```
 
-#### État de la modification
+### État de la modification
 
 Le code est fonctionnel, les tests ont été écrits et la fonctionnalité
 les passe tous. Il nous reste cependant à restreindre la définition des
 durées de journée par défaut à un nombre de jours uniquement, avant de
 proposer la fusion.
 
-### Issue 809: Affichage et formats des dates
+## Issue 809: Affichage et formats des dates
 
 - [Issue][l_809]
 - [Wiki][w_809]
 
-#### Objectif
+### Objectif
 
 Ajout d'une fonctionnalité permettant de modifier le format de la date
 affichée, notamment pour les chiffres: `1, 2, 3 ...` -> `01, 02, 03 ...`
 
-#### Modifications
+### Modifications
 
 Nous avons du modifier la valeur par défaut inscrite dans le code source que
 prend le caractère qui précède un chiffre dans l'afficahge du calendrier (en
@@ -299,12 +288,12 @@ nov.  28 29 30 31 01 02 03
 Une fonction a été ajoutée pour définir un caractère personnalisé dans
 le fichier de configuration.
 
-#### État de la modification
+### État de la modification
 
 Le code et les tests sont fonctionnels. La demande d'intégration sera
 effectuée prochainement.
 
-### Issue 860: Erreurs aléatoires lors des tests sous ArchLinux
+## Issue 860: Erreurs aléatoires lors des tests sous ArchLinux
 
 - [Issue][l_860]
 - [Wiki][w_860]
@@ -313,7 +302,7 @@ Sur une de nos machines, il est impossible de lancer les tests unitaires car
 ils génèrent des erreurs aléatoires d'une fois sur l'autre.  L'erreur a
 déjà été reportée précédemment dans le projet **khal**.
 
-#### Modification
+### Modification
 
 Nous en sommes à la reproduction du bug. Nous testons des environnements
 différents pour lancer les tests, via des conteneurs `docker` et des
@@ -322,11 +311,11 @@ méthodes de construction du logiciel différentes (gestionnaire de paquet
 de la distribution, gestionnaire de bibliothèques python `pip`, installation
 depuis les sources).
 
-#### État de la modification
+### État de la modification
 
 Le bug n'a toujours pas été reproduit à l'heure actuelle.
 
-### Issue 876: "Cannot find timezone" à l'import d'évènement
+## Issue 876: "Cannot find timezone" à l'import d'évènement
 
 - [Issue][l_876]
 - [Wiki][w_876]
@@ -334,12 +323,12 @@ Le bug n'a toujours pas été reproduit à l'heure actuelle.
 Lors de l'importation d'un fichier `.ics` avec un champ `TZID` ayant comme valeur
 `New Zealand Standard Time`, un message de type `warning` apparaît.
 
-#### Reproduction
+### Reproduction
 
 Nous avons repdroduit le bug en créant un fihchier `.ics` à importer avec une
 timezone `TZID:New Zealand Standard Time`.
 
-#### Identification
+### Identification
 
 Le problème ne vient pas du code à proprement parlé, mais du format des
 fuseaux horaires. Il s'avère qu'il existe deux formats de base de données:
@@ -352,12 +341,12 @@ Dans la bibliothèque python `icalendar`, nous avons trouvé un objet
 `windows_to_olson` permettant de retrouver le fuseau horaire au format Olson
 depuis son nom au format "Windows".
 
-#### Modifications
+### Modifications
 
 Il reste encore à implémenter l'utilisation de cet objet dans le code de
 **khal** afin de corriger le bug.
 
-### Issues 395, 633 et 705: Gestion des couleurs
+## Issues 395, 633 et 705: Gestion des couleurs
 
 - Issues:
   - [395][l_395]
@@ -371,7 +360,7 @@ Pour certaines configurations, la gestion des couleurs par le moteur de rendu en
 
 
 
-#### Modifications
+### Modifications
 
 1. Une première approche souhaitée par des utilisateurs est de corriger la couleur codée par défaut dans les source, ce que nous avons soumis en requête.    
 1. Une autre possibilité, plus pérenne est proposée par le mainteneur est de rendre possible le réglage des couleurs par le fichier de configuration avec la création de paramètres intermédiaires (seulement 3 ou 4 au lieu des 29 actuels) et d'un nouveau thème de couleur.    
@@ -379,7 +368,7 @@ Pour certaines configurations, la gestion des couleurs par le moteur de rendu en
 
 ![Mode 256 couleurs](img/mode_256couleurs.jpeg)
 
-## Travail à venir
+# Travail à venir
 
 Pour la suite, nous pensons continuer de travailler sur les améliorations
 en cours. Si les choses avancent de façon positive, nous pensons également
