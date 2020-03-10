@@ -70,7 +70,15 @@ capable de se synchroniser avec des serveurs CalDAV au travers de
 **Vdirsyncer** stocke les informations synchronisées dans des
 dossiers locaux, au format `.ics` pour les calendiers.
 
+## Tests automatisés
 
+**Khal** est "livré" avec un ensemble de tests, destinés à vérifier le
+bon fonctionnement des différents objets et fonctions du logiciel. Les tests
+unitaires sont réaliés avec [`pytest`][l_pytest] tandis que les tests de
+compatibilité sont réalisés avec [`tox`][l_tox].
+
+[l_pytest]:https://pytest.org/en/latest/
+[l_tox]:https://tox.readthedocs.io/en/latest/
 
 # Organisation du travail
 
@@ -83,6 +91,67 @@ Nous y avons créé un fork du projet **Khal**. Nos études ont été réalisée
 Lorque nous voulons faire des demandes d'intégration (ou *merge requests*),
 nous le faisons via **Khalzone**.
 
+## Outils utilisés
+
+### Git
+
+#### Bisect
+
+`git bisect` est une fonctionnalité de `git` qui permet de découvrir quel commit
+a introduit un bug (basée sur une [méthode de dichotomie](https://fr.wikipedia.org/wiki/M%C3%A9thode_de_dichotomie))
+
+### Debug Python
+
+Utiliser pdb / ipdb
+
+#### ipython
+
+#### pdb
+
+pdb permet de debugger plus facilement son programme Python, il permet de faire
+facilement de l'introspection, du pas à pas etc.
+
+Les commandes
+
+Une fois le point d'arrêt atteint, il est possible de réaliser plusieurs
+actions via des commandes.
+
+Commande générales
+
+- `help`(`h`) : afficher l'aide
+
+Pile d'exécution
+
+- `where` (`w`) : affiche la pile d'exécution
+- `list` (`l`) : affiche les lignes entourant l'instruction en cours. Il est
+possible d'afficher une liste plus longue avec `ll`. Il est aussi possible
+de spécifier les lignes du fichier courant à afficher avec la commande
+`list <ligne_debut>,<lignes_fin)`
+- `up` (`u`) : remonte dans le contexte parent
+- `down` (`d`) : descend dans le contexte enfant
+
+Contrôle d'exécution
+
+- `continue` (`c`) : continue l'execution normale du programme jusqu'au
+prochain point d'arrêt.
+- `next` (`n`) : continue l'exécution jusqu'à la prochaine ligne de la
+fonction courante.
+- `step` (`s`) : continue l'exécution jusqu'à prochaine instruction.
+Contrairement à `step`, `next` s'arrête après le retour de la fonction
+appelée.
+- `return` (`r`) : continue l'exécution jusqu'à la prochaine exécution `return`
+
+Une documentation plus complète est disponible
+[ici](https://docs.python.org/3/library/pdb.html) en Anglais
+Modifier cette section
+Pudb
+
+Il existe aussi [pudb](https://pypi.org/project/pudb/) qui tourne ... avec urwid \o/
+
+Taper *?* pour avoir les infos sur les commandes
+
+`import pudb ; pu.db # pu.db est le breakpoint`
+
 ## Documentation
 
 Nous avons également créé un [wiki](https://github.com/khalzone/khal/wiki)
@@ -90,20 +159,10 @@ sur notre dépôt. Il permet à chacun de documenter ses avancées et de
 centraliser les informations lorsque l'un d'entre nous a besoin de s'y
 référer.
 
-## Tests automatisés
-
-**Khal** est "livré" avec un ensemble de tests, destinés à vérifier le
-bon fonctionnement des différents objets et fonctions du logiciel. Les tests
-unitaires sont réaliés avec [`pytest`][l_pytest] tandis que les tests de
-compatibilité sont réalisés avec [`tox`][l_tox].
-
-[l_pytest]:https://pytest.org/en/latest/
-[l_tox]:https://tox.readthedocs.io/en/latest/
 
 ## Échanges
 
-Nous avons l'habitude de communiquer par mail et en messagerie instantanée
-via un canal Discord.
+Ce sont les mails, la messagerie instantanée via un canal Discord et les heures de projet qui ont servi de medias d'échanges.
 
 # Contributions au projet **Khal**
 
