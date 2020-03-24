@@ -28,9 +28,16 @@ Il s'agit donc de suivre la méthode déja existante au sein du code pour réali
 
 Le dictionnaire associé au fichier de configuration est enrichi des champs theme et des 4 couleurs réglables (fgcolor1, 2, bgcolor 1, 2)
 Le mot theme est associé à une option aux valeurs possibles définies tandis que le scouleurs fg* et bg* sont associées à des couleurs.
-La fonction de vérification des valeurs existe pour les couleurs mais pas pour le theme
+La fonction de vérification des valeurs existe pour les couleurs mais pas pour le theme, qui la fonctionnalité à apporter.
+La fonction is_theme est donc ajoutée à la bibliothèque utils du projet khal.*
+
+
 Le contenu de ce dictionnaire est vérifié par une fonction de la bibliothèque Validator
 
+## Notes
+
+Les valeurs valides des options sont codées 'en dur' dans les fonctionsd evérification. 
+La question de récupérer ces valeurs directement dans le fichier khal.spec se pose pour faciliter des développements futurs.
 
 
 ### Documentation
