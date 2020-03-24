@@ -21,7 +21,17 @@ _(comme urwid itere au-dessus de la liste de la palette et après attribue
 par-dessus les précédentes avec le même nom)_
 _Une documentation plus propre peut etre une solution_
 
-## Contribution envisagée
+## Cheminement 
+
+L'ajout d'un paramètre modifiable par l'utilisateur via l'enrichissement du fichier config est déja une fonctionnalité existante pour d'autres paramètres (chemin des calendriers, format de date ...).
+Il s'agit donc de suivre la méthode déja existante au sein du code pour réaliser le travail et c'est pour cette raison que l'issue a été étiquetée "débutant"
+
+Le dictionnaire associé au fichier de configuration est enrichi des champs theme et des 4 couleurs réglables (fgcolor1, 2, bgcolor 1, 2)
+Le mot theme est associé à une option aux valeurs possibles définies tandis que le scouleurs fg* et bg* sont associées à des couleurs.
+La fonction de vérification des valeurs existe pour les couleurs mais pas pour le theme
+Le contenu de ce dictionnaire est vérifié par une fonction de la bibliothèque Validator
+
+
 
 ### Documentation
 
