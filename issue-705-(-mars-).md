@@ -26,7 +26,22 @@ _Une documentation plus propre peut etre une solution_
 L'ajout d'un paramètre modifiable par l'utilisateur via l'enrichissement du fichier config est déja une fonctionnalité existante pour d'autres paramètres (chemin des calendriers, format de date ...).
 Il s'agit donc de suivre la méthode déja existante au sein du code pour réaliser le travail et c'est pour cette raison que l'issue a été étiquetée "débutant"
 
-Le dictionnaire associé au fichier de configuration est enrichi des champs theme et des 4 couleurs réglables (fgcolor1, 2, bgcolor 1, 2)
+Aux options valides du fichier de configuration est associé un dictionnaire.
+Seules les informations valides sont récupérées et traitées. (un message d'erreur s'affiche sinon)
+Enfin, les valeurs récupérées sont vérifiées par une fonction de la bibliothèque Validator.
+
+Le dictionnaire associé au fichier de configuration est enrichi d'un champ theme 
+Le mot theme est associé à une option aux valeurs possibles définies, aussi la fonction is_theme est ajoutée à la bibliothèque utils.py du projet khal afin de vérifier que l'utilisateur a renseigné des valeurs correctes.
+
+La documentation du site est également mise à jour.
+
+## Notes
+
+Les valeurs valides des options sont codées 'en dur' dans les fonctionsd evérification. 
+La question de récupérer ces valeurs directement dans le fichier khal.spec se pose pour faciliter des développements futurs.
+
+
+Le dictionnaire associé au fichier de configuration est enrichi d'un champ theme 
 Le mot theme est associé à une option aux valeurs possibles définies tandis que le scouleurs fg* et bg* sont associées à des couleurs.
 La fonction de vérification des valeurs existe pour les couleurs mais pas pour le theme, qui la fonctionnalité à apporter.
 La fonction is_theme est donc ajoutée à la bibliothèque utils du projet khal.*
@@ -34,10 +49,6 @@ La fonction is_theme est donc ajoutée à la bibliothèque utils du projet khal.
 
 Le contenu de ce dictionnaire est vérifié par une fonction de la bibliothèque Validator
 
-## Notes
-
-Les valeurs valides des options sont codées 'en dur' dans les fonctionsd evérification. 
-La question de récupérer ces valeurs directement dans le fichier khal.spec se pose pour faciliter des développements futurs.
 
 
 ### Documentation
