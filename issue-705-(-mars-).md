@@ -45,5 +45,5 @@ La documentation du site est également mise à jour.
 
 Nous avons remarqué que les valides des specs des options sont codées 'en dur' dans les fonctions de vérification. 
 La question d'aller récupérer ces valeurs directement dans le fichier khal.spec se pose.
-Notemment pour faciliter des développements futurs.
+Notamment pour faciliter des développements futurs.
 
