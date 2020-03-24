@@ -11,7 +11,7 @@ the selected color theme (as urwid iterates over the palette list and later
 attributes overwrite earlier ones with the same name).
 > Proper documentation might be an issue.
 
-Traduction
+## Traduction
 
 _Les couleurs du theme couleur devraient etre modifiables dans/au travers
 du thème de couleur._
@@ -20,6 +20,12 @@ et en l'ajoutant dans le thème désiré._
 _(comme urwid itere au-dessus de la liste de la palette et après attribue
 par-dessus les précédentes avec le même nom)_
 _Une documentation plus propre peut etre une solution_
+
+## Interprétation
+
+Le mainteneur évoque deux points dans cette issue.
+Le premier est d'ajouter la possibilité pour l'utilisateur de choisir son thème de couleur via le fichier de configuration.
+Le deuxième est de documenter :)
 
 ## Contribution 
 
