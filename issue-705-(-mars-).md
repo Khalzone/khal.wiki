@@ -26,9 +26,15 @@ _Une documentation plus propre peut etre une solution_
 ## Etude des issues 
 
 L'issue 705 permettrait de résoudre ou de permettre la résolution de deux autres issues liées.
-D'abord l'issue 396, dont il ressort le souhait de pouvoir choisir un thème via le fichier de configuration.
+
+### issue 396 
+
+De l'issue 396 il ressort le souhait de pouvoir choisir un thème via le fichier de configuration.
 https://github.com/pimutils/khal/issues/395
-Ensuite l'issue 633 qui signale l'impossiblité de lire certaines partie de l'interface graphique de ikhal, du fait des configurations graphiques des terminaux.
+
+### issue 633
+
+L'issue 633 signale l'impossiblité de lire certaines partie de l'interface graphique d'ikhal, du fait des configurations graphiques des terminaux.
 ![issue 633](https://cloud.githubusercontent.com/assets/3728194/25333148/7c2bc678-28e9-11e7-91e0-9a6ef83cfff9.png)
 ![issue 633 bis](https://user-images.githubusercontent.com/3173046/55376348-db3c5c00-54c4-11e9-956a-545453a56b1f.png)
 
