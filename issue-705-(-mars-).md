@@ -3,7 +3,9 @@ Changement des couleurs de ikhal à travers le fichier de config
 
 **https://github.com/pimutils/khal/issues/705**
 
-Les schémas de couleurs ne donnent pas satisfaction.
+La gestion des couleurs est ne donne pas entièrement satisfaction. Un lot d'issues concerne des retours d'expériences de portions d'interface illisibles.
+
+## Le souhait du mainteneur
 
 > Colors color theme should be changeable through the color theme.
 > This should be easily doable by literal_evaling a string and adding it to
@@ -21,11 +23,16 @@ _(comme urwid itere au-dessus de la liste de la palette et après attribue
 par-dessus les précédentes avec le même nom)_
 _Une documentation plus propre peut etre une solution_
 
-## Interprétation
+## Etude des issues 
 
-Le mainteneur évoque deux points dans cette issue.
-Le premier est d'ajouter la possibilité pour l'utilisateur de choisir son thème de couleur via le fichier de configuration.
-Le deuxième est de documenter :)
+L'issue 705 permettrait de résoudre ou de permettre la résolution de deux autres issues liées.
+D'abord l'issue 396, dont il ressort le souhait de pouvoir choisir un thème via le fichier de configuration.
+https://github.com/pimutils/khal/issues/395
+Ensuite l'issue 633 qui signale l'impossiblité de lire certaines partie de l'interface graphique de ikhal, du fait des configurations graphiques des terminaux.
+![issue 633](https://cloud.githubusercontent.com/assets/3728194/25333148/7c2bc678-28e9-11e7-91e0-9a6ef83cfff9.png)
+![issue 633 bis](https://user-images.githubusercontent.com/3173046/55376348-db3c5c00-54c4-11e9-956a-545453a56b1f.png)
+
+Ces deux issues étant liées, le mainteneur a ouvert l'issue 705 pour avancer sur le sujet et prendre en compte ces demandes.
 
 ## Contribution 
 
@@ -39,7 +46,7 @@ Enfin, les valeurs récupérées sont vérifiées par une fonction de la bibliot
 Le dictionnaire associé au fichier de configuration est enrichi d'un champ theme 
 Le mot theme est associé à une option aux valeurs possibles définies, aussi la fonction is_theme est ajoutée à la bibliothèque utils.py du projet khal afin de vérifier que l'utilisateur a renseigné des valeurs correctes.
 
-La documentation du site est également mise à jour.
+La documentation du site a également été mise à jour.
 
 ## Nota
 
