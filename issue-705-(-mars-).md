@@ -23,7 +23,7 @@ _(comme urwid itere au-dessus de la liste de la palette et après attribue
 par-dessus les précédentes avec le même nom)_
 _Une documentation plus propre peut etre une solution_
 
-## Etude des issues 
+## Origine
 
 L'issue 705 permettrait de résoudre ou de permettre la résolution de deux autres issues liées.
 
