@@ -15,10 +15,10 @@ le même.
 ```ini
 [calendars]
 # Define the defaut duration for an allday event
-default_duration_date = timedelta(default='1d')
+default_dayevent_duration = timedelta(default='1d')
 
 # Define the default duration for an event
-default_duration_datetime = timedelta(default='1h')
+default_event_duration = timedelta(default='1h')
 ```
 ### Modification des sources depuis l'issue805
 
@@ -39,8 +39,8 @@ for name, cal in conf['calendars'].items():
       'color': cal['color'],
       'priority': cal['priority'],
       'ctype': cal['type'],
-      'default_duration_date': cal['default_duration_date'],
-      'default_duration_datetime': cal['default_duration_datetime']
+      'default_dayvent_duration': cal['default_dayvent_duration'],
+      'default_event_duration': cal['default_event_duration']
     }
 ```
 
@@ -59,8 +59,8 @@ def new_from_string(collection, calendar_name, conf, info, location=None,
     """construct a new event from a string and add it"""
     info = parse_datetime.eventinfofstr(
         info, conf['locale'],
-        conf['calendars'][calendar_name]['default_duration_date'],
-        conf['calendars'][calendar_name]['default_duration_datetime'],
+        conf['calendars'][calendar_name]['default_dayevent_duration'],
+        conf['calendars'][calendar_name]['default_event_duration'],
         adjust_reasonably=True, localize=False
     )
 ```
@@ -82,8 +82,8 @@ for vdir in sorted(vdirs_complete):
       'type': _get_vdir_type(vdir),
       'readonly': False,
       'priority': 10,
-      'default_duration_date': '1d',
-      'default_duration_datetime': '1h'
+      'default_dayevent_duration': '1d',
+      'default_event_duration': '1h'
     }
 ```
 
@@ -115,14 +115,14 @@ de beaucoup d'éléments, notamment:
 
 Au début les tests renvoyaient plein d'erreurs, notamment du
 au fait que la fonction ```eventinfofrstr()``` attend désormais
-les deux paramètres supplémentaires **default_date_duration** et
-**default_datetime_duration**. Les deux paramètres en question ont été
+les deux paramètres supplémentaires **default_dayevent_duration** et
+**default_event_duration**. Les deux paramètres en question ont été
 rajoutés avec une valeur par défaut dans l'appel de la fonction des tests.
 
 ```python
 info = eventinfofstr(' '.join(info), locale,
-                         default_duration_date=dt.timedelta(days=1),
-                         default_duration_datetime=dt.timedelta(seconds=3600),
+                         default_dayevent_duration=dt.timedelta(days=1),
+                         default_event_duration=dt.timedelta(seconds=3600),
                          adjust_reasonably=True, localize=False)
 ```
 
