@@ -113,7 +113,7 @@ fichier `ics` à placer dans le répertoire `./ics/` contenant un événement av
 fuseau horaire au format Windows. L'exécution de la fonction `split_ics` ne
 devra retourner aucune alerte.
 
-Le fchier de text à modifier est `./tests/icalendar_test.py`. Il est tout à fait
+Le fichier de text à modifier est `./tests/icalendar_test.py`. Il est tout à fait
 possible de récupérer les élément de log de la librairie `logging` directement
 dans notre test gràce à la fixture `caplog` :
 
@@ -123,3 +123,19 @@ def test_windows_timezone(caplog):
     for rec in caplog.records:
         assert rec.levelname != "WARNING"
 ```
+
+### Modification du code
+
+La modification du code est très succinte et se concentre sur le fichier
+`khal/icalendar.py` et la fonction `split_ics()`. Le but est ici de parcourir le
+ficher ics à importer et de vérifier s'il y a des timezones au format Windows et
+la cas échéant d'ajouter à la variable `needed_tz` sa définition au format Olson
+correspondante.
+
+## Proposition de Merge Request.
+
+Une demande d'intégration au code du projet a été faite le 15 janvier. Elle a
+éte longuement discutée avec deux mainteneurs du logiciels qui ont permis de
+modifier pusieurs fois le code et de l'optimiser.
+
+Son intégration a été faite le 20 mars 2020.
