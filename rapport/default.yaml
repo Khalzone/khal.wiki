@@ -2,12 +2,12 @@ from: markdown
 
 to: pdf
 
-output-file: rapport-decembre.pdf
+output-file: rapport.pdf
 
 input-files:
-  - ./rapport-decembre.md
+  - ./rapport.md
 
-template: eisvogel
+# template: eisvogel
 
 metadata:
   author:

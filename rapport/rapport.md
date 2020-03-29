@@ -11,11 +11,6 @@ concernant le logiciel Khal.
 - ce que ça nous a apporté
 - conlusion
 
-## Khal
-
-Khal est un logiciel de gestion d'agendas et d'évènements en lignes de commande.
-Il est disponible sur les environnements de type UNIX. Il a été créé par
-Christian Geier, développeur amateur et diffusé sous la licence MIT.
 
 ## Équipe
 
@@ -27,9 +22,7 @@ Notre équipe comptabilise cinq personnes:
 - Florian Lassenay
 - Simon Crespeau
 
-### Organisation du travail
-
-#### Dépôt git
+### Organisation git
 
 Nous avons commencer par créer une organisation sur Github:
 [Khalzone](https://github.com/khalzone), dans laquelle nous sommes tous
@@ -40,19 +33,26 @@ travailler sur nos propres branches.
 Lorque nous voulons faire des demandes d'intégration (ou *merge requests*),
 nous le faisons via **Khalzone**.
 
-#### Documentation
+### Documentation
 
 Nous avons également créé un [wiki](https://github.com/khalzone/khal/wiki)
 sur notre dépôt. Il permet à chacun de documenter ses avancées et de
 centraliser les informations lorsque l'un d'entre nous a besoin de s'y
 référer.
 
-#### Échanges
+### Échanges
 
 Nous avons l'habitude de communiquer par mail et en messagerie instantanée
 via un canal Discord.
 
-## Architecture du code
+
+## Khal
+
+Khal est un logiciel de gestion d'agendas et d'évènements en lignes de commande.
+Il est disponible sur les environnements de type UNIX. Il a été créé par
+Christian Geier, développeur amateur et diffusé sous la licence MIT.
+
+### Architecture du code
 
 ![](img/khal.png)
 
@@ -61,13 +61,12 @@ de l'utilisateur. La génération de l'objet représentant la configuration est 
 bibliothèque python **configobj**.
 
 Ensuite, afin d'exécuter la commande entrée par l'utilisateur, **khal** utilise
-ses fonctions principales, ses objets et la configuration générée à partir du
-fichier `config`.
+ses fonctions principales, ses classes d'objet et la configuration générée à partir du fichier `config`.
 
-Enfin, l'intéraction avec l'utilisateur est gérée via le terminal, soit via des
-`print` soit de façon plus intéractive via la bibliothèque python **urwid**.
+Enfin, l'interaction avec l'utilisateur est gérée dans le terminal. Via des
+`print` ou de façon plus intéractive via la bibliothèque python **urwid**.
 
-## Contributions au projet **Khal**
+## Contributions
 
 Dans le reste du document, nous pourrons utiliser le mot anglais
 **issue**. C'est un terme générique qui n'a pas de traduction équivalente
@@ -75,22 +74,23 @@ en français mais qui peut regrouper diverses formes de retours d'expériences
 faits par des utilisateurs à la communauté autour du logiciel. (Rapports
 de bugs, demandes d'ajout de fonctionnalité,...)
 
-#### Légende des contributions
+### Légende des contributions
 
 | Code fonctionnel | Passe les tests | Demande d'intégration effectuée | Demande Acceptée! |
 |:----------------:|:---------------:|:-------------------------------:|:-----------------:|
 |![](img/bk_star.svg){width=20px}|![](img/be_star.svg){width=20px}|![](img/be_star.svg){width=20px}|![](img/gn_star.svg){width=20px}|
 
-#### Liste des contributions en cours
+### Liste des contributions étudiées
 
 | Issue | Objet | Avancée |
 |-------|-------|---------|
 | #805 | Durée d'évènement par défaut | ![](img/bk_star.svg){width=20px}![](img/be_star.svg){width=20px}![](img/be_star.svg){width=20px}![](img/gn_star.svg){width=20px}|
 | #805b | Durée d'évènement par défaut, différente pour chaque agenda |![](img/bk_star.svg){width=20px}![](img/be_star.svg){width=20px} | [](img/gn_star.svg){width=20px}|
-| #809 | Affichage et format de dates dans le agenda | ![](img/bk_star.svg){width=20px}![](img/be_star.svg){width=20px} | [](img/gn_star.svg)|
+| #809 | Affichage et format de dates dans l'agenda | ![](img/bk_star.svg){width=20px}![](img/be_star.svg){width=20px} | [](img/gn_star.svg)|
 | #860 | Tests unitaires générant des erreurs alétoires sous ArchLinux | |
 | #876 | Erreur "Cannot find timezone" à l'importation d'évènements | |
-| #395 - #633 - #705 | Gestion des couleurs | |
+| #705 | Gestion des couleurs | |
+| #866 | Changements_sans_quitter_ikhal | |
 
 [l_805]:https://github.com/pimutils/khal/issues/805
 [l_809]:https://github.com/pimutils/khal/issues/809
@@ -134,11 +134,40 @@ cette valeur, via le fichier de configuration de **khal**, car comme indiqué su
 le schéma, la valeur par défaut est inscrite dans le code source.
 
 ```python
+# khal/controllers.py
+# Nouvel évènement en ligne de commande
+def new_from_string(collection, calendar_name, conf, info, location=None,
+                    format=None, env=None):
+"""construct a new event from a string and add it"""
+    info = parse_datetime.eventinfofstr(
+        info, conf['locale'], adjust_reasonably=True, localize=False,
+    )
+```
+```python
+# khal/parse_datetime.py
+def eventinfofstr(info_string, locale, adjust_reasonably=False, localize=False):
+"""parses a string of the form START [END | DELTA] [TIMEZONE] [SUMMARY] [::
+DESCRIPTION] into a dictionary with keys: dtstart, dtend, timezone, allday,
+summary, description
+"""
+[...]
+    start, end, allday = guessrangefstr(
+        ' '.join(parts[0:i]), locale,
+        adjust_reasonably=adjust_reasonably,
+    )
+
+def guessrangefstr(daterange, locale,
+    # Les valeurs par défaut prennent ces valeurs là
+    default_timedelta_date=dt.timedelta(days=1),
+    default_timedelta_datetime=dt.timedelta(hours=1),
+    adjust_reasonably=False):
+"""parses a range string"""
+    
 ```
 
 #### Modifications
 
-Il a donc fallu faire les modifications nécessaires pour permettre l'ajout des
+Il a donc fallu faire les modifications nécessaires afin de permettre l'ajout des
 deux options nécessaires dans le fichier de configuration. Ce sont leur valeur
 respective qui sera prise lors de la création d'un nouvel évènement, dans le cas
 où la durée n'est pas précisée lors de la commande.
@@ -153,16 +182,58 @@ default_event_duration = '1h30m'
 default_day_event_duration = '3d'
 ```
 
+#### Changements dans le code
+
+```python
+# khal/controllers.py
+# Nouvel évènement en ligne de commande
+def new_from_string(collection, calendar_name, conf, info, location=None,
+                    format=None, env=None):
+"""construct a new event from a string and add it"""
+    info = parse_datetime.eventinfofstr(
+        info, conf['locale'],
+        # lignes de configuration passées en paramètre
+        conf['default']['default_dayevent_duration'],
+        conf['default']['default_event_duration'],
+        adjust_reasonably=True, localize=False,
+    )
+```
+
+```python
+# khal/parse_datetime.py
+def eventinfofstr(info_string, locale,
+    default_timedelta_date,
+    default_timedelta_datetime,
+    adjust_reasonably=False, localize=False):
+"""parses a string of the form START [END | DELTA] [TIMEZONE] [SUMMARY] [::
+DESCRIPTION] into a dictionary with keys: dtstart, dtend, timezone, allday,
+summary, description
+"""
+[...]
+    start, end, allday = guessrangefstr(
+        ' '.join(parts[0:i]), locale,
+        adjust_reasonably=adjust_reasonably,
+        default_timedelta_date=default_timedelta=date,
+        default_timedelta_datetime=default_timedelta_datetime
+    )
+
+# Cette fois-ci les valeurs par défaut sont écrasées si de nouvelles sont écrites dans la configuration
+def guessrangefstr(daterange, locale,
+    default_timedelta_date=dt.timedelta(days=1),
+    default_timedelta_datetime=dt.timedelta(hours=1),
+    adjust_reasonably=False):
+"""parses a range string"""
+    
+```
+
 #### État de la modification
 
-La demande de fusion a été validée par le mainteneur principal du projet
-khal le **9 novembre 2019**.
+La demande de fusion a été validée par le mainteneur principal du projet, le **9 novembre 2019**.
 
 #### Remarques
 
 Nous avons tous travaillé sur cette première implémentation, ce qui nous
-a permis de nous connaître, d'échanger et de découvrir le logiciel tous
-ensemble.
+a permis de nous connaître, d'échanger et de découvrir le logiciel.
 
 Les modifications qui suivent sont le résultat de tâches que nous nous
 sommes attribuées de façon plus personnelle, tout en restant en lien et
@@ -201,6 +272,130 @@ plus dans les valeurs par défaut du programme.
   path = ~/.local/share/calendars/adsillh/
   color = brown
   default_event_duration = '1h30m'
+```
+
+#### Changements dans le code
+
+Il faut tout d'abord charger les nouvelles valeurs de la configuration dans l'objet construit par khal correspondant à l'ensemble des différents agendas.
+
+```python
+# khal/cli.py
+def build_collection(conf, selection):
+"""build and return a khalendar.Collection from the configuration"""
+[...]
+    if selection is None or name in selection:
+        props[name] = {
+            'name': name,
+            'path': cal['path'],
+            'readonly': cal['readonly'],
+            'color': cal['color'],
+            'priority': cal['priority'],
+            'ctype': cal['ctype'],
+            # Deux lignes ajoutées:
+            'default_dayevent_duration': cal['default_dayevent_duration'],
+            'default_event_duration': cal['default_event_duration']
+            }
+```
+
+Puis cette fois, la valeur n'est plus à chercher dans la configuration globale mais dans le calendrier sélectionné lors de l'ajout de l'évènement.
+
+```python
+# khal/controllers.py
+def new_from_string(collection, calendar_name, conf, info, location=None ):
+"""construct a new event from a string and add it"""
+info = parse_datetime.eventinfofstr(
+    info, conf['locale'],
+    conf['calendars'][calendar_name]['default_dayevent_duration'],
+    conf['calendars'][calendar_name]['default_event_duration'],
+    adjust_reasonably=True, localize=False):
+```
+
+Et enfin, il faut modifier le fichier `khal.spec` en conséquence
+
+```bash
+# *calendars* subsection will be used.
+type = option('calendar', 'birthdays', 'discover', default='calendar')
+
+# Setting the default date duration adding a new AllDay  event
+default_duration_date = timedelta(default='1d')
+
+# Setting the default datime duration adding a new event
+default_duration_datetime = timedelta(default='1h')
+```
+
+#### Écriture des tests
+
+Il a fallu écrire de nouveaux tests relatifs à cette nouvelle implémentation. Il faut désormais tester si les durées d'un nouvel évènements entré en ligne de commande correspondent bien aux durées par défaut entrées dans la configuration.
+
+```python
+# tests/configs/default_durations.conf
+[calendars]
+
+  [[home]]
+    path = ~/.calendars/home/
+    color = dark green
+    priority = 20
+    default_dayevent_duration = 4
+
+  [[work]]
+    path = ~/.calendars/work/
+    readonly = True
+    default_event_duration = 44m
+
+  [[sport]]
+    path = ~/.calendars/sport/
+    default_dayevent_duration = 2
+    default_event_duration = 55m 12s
+```
+
+```python
+# tests/settings_test.py
+    def test_default_durations(self):
+        config = get_config(
+            PATH + 'default_durations.conf',
+            _get_color_from_vdir= lambda x: None,
+            _get_vdir_type=lambda x: 'calendar',
+        )
+        comp_config = {
+            'calendars': {
+                'home': {'path': os.path.expanduser('~/.calendars/home/'),
+                         'color': 'dark green', 'readonly': False, 'priority': 20,
+                         'type': 'calendar',
+                         'default_dayevent_duration': dt.timedelta(days=4),
+                         'default_event_duration': dt.timedelta(seconds=3600)},
+                'work': {'path': os.path.expanduser('~/.calendars/work/'),
+                         'readonly': True, 'color': None, 'priority': 10,
+                         'type': 'calendar',
+                         'default_dayevent_duration': dt.timedelta(days=1),
+                         'default_event_duration': dt.timedelta(seconds=2640)},
+                'sport': {'path': os.path.expanduser('~/.calendars/sport/'),
+                          'readonly': False, 'color': None, 'priority': 10,
+                          'type': 'calendar',
+	                        'default_dayevent_duration': dt.timedelta(days=2),
+                          'default_event_duration': dt.timedelta(seconds=3312)}},
+            'sqlite': {'path': os.path.expanduser('~/.local/share/khal/khal.db')},
+            'locale': {
+                'local_timezone': get_localzone(),
+                'default_timezone': get_localzone(),
+                'timeformat': '%X',
+                'dateformat': '%x',
+                'longdateformat': '%x',
+                'datetimeformat': '%c',
+                'longdatetimeformat': '%c',
+                'firstweekday': 0,
+                'unicode_symbols': True,
+                'weeknumbers': False,
+            },
+            'default': {
+                'default_calendar': None,
+                'print_new': 'False',
+                'highlight_event_days': False,
+                'timedelta': dt.timedelta(days=2),
+                'show_all_days': False
+            }
+        }
+        for key in comp_config:
+            assert config[key] == comp_config[key]
 ```
 
 #### État de la modification
@@ -265,6 +460,8 @@ méthodes de construction du logiciel différentes (gestionnaire de paquet
 de la distribution, gestionnaire de bibliothèques python `pip`, installation
 depuis les sources).
 
+Nous avons perdu beaucoup de temps à essayer de reproduire ce bug, sans succès pour l'instant.
+
 #### État de la modification
 
 Le bug n'a toujours pas été reproduit à l'heure actuelle.
@@ -279,7 +476,7 @@ Lors de l'importation d'un fichier `.ics` avec un champ `TZID` ayant comme valeu
 
 #### Reproduction
 
-Nous avons repdroduit le bug en créant un fihchier `.ics` à importer avec une
+Nous avons repdroduit le bug en créant un fichier `.ics` à importer avec une
 timezone `TZID:New Zealand Standard Time`.
 
 #### Identification
@@ -300,49 +497,272 @@ depuis son nom au format "Windows".
 Il reste encore à implémenter l'utilisation de cet objet dans le code de
 **khal** afin de corriger le bug.
 
-### Issues 395, 633 et 705: Gestion des couleurs
-
-- Issues:
-  - [395][l_395]
-  - [633][l_633]
-  - [705][l_705]
-- Wiki:
-  - [395 & 633][w_395-633]
-  - [705][w_705]
-
-Pour certaines configurations, la gestion des couleurs par le moteur de rendu en console urwid provoque des incohérences d'affichage qui rendent l'utilisation de ikhal , l'interface de gestion d'évènements interactive pénible voire impossible (texte et fond de couleurs très proches).  
-
-#### Modifications
-
-1. Une première approche souhaitée par des utilisateurs est de corriger la couleur codée par défaut dans les source, ce que nous avons soumis en requête.    
-1. Une autre possibilité, plus pérenne est proposée par le mainteneur est de rendre possible le réglage des couleurs par le fichier de configuration avec la création de paramètres intermédiaires (seulement 3 ou 4 au lieu des 29 actuels) et d'un nouveau thème de couleur.    
-1. Compatible avec les deux premières possibilité, une option est de proposer une gestion des couleurs par code décimal, ce qui aurait pour conséquence un comportement différent de urwid qui ne se réfèrerait plus aux thèmes de console utilisateur mais au code couleur (cf schéma). Un thème de couleur spécifique serait alors utilisé.
-
-![Mode 256 couleurs](img/mode_256couleurs.jpeg)
-
-## Points durs rencontrés
-
-- Pertes de temps sur des bloquages. Quand passer à autre chose? Persévérer?
-- Le long processus de découverte du code (ainsi que du langage programmation) produit des sensations d'inconfort, de
-perte
-- L'historique des issues ainsi que la dépendance entre ces problèmes crée de
-la confusion -> le fait que les retours d'expérience soient communautaires fait
-qu'ils ne sont pas forcément uniformisés, les utilisateurs peuvent avoir des
-façons différentes de vivre un même problème.
-- Le fait de travailler sur une nouvelle foncitonnalité ou une correction fait
-souvent rebondir sur un nouveau problème, ou un problème existant (au sein du
-projet comme sur une dépendance) -> Faut-il se pencher sur ce nouveau problème?
-faut-il essayer d'en faire abstraction?
-
-## Ce que ça nous a apportés
-
-### Nouvelles connaissances techniques
+### Issue 705 : Changement des couleurs de ikhal à travers le fichier de config
 
 
 
-### Leçons tirées de l'expérience du monde du logiciel libre
+---------------------------------------------------------------
+
+**https://github.com/pimutils/khal/issues/705**
+
+La gestion des couleurs est ne donne pas entièrement satisfaction. 
+Un lot d'issues concerne des retours d'expériences de portions d'interface illisibles.
+
+#### Origine
+
+L'issue 705 a été créée par le mainteneur pour plusieurs répondre de manière cohérente à deux issues qui concernent le réglage des couleurs dans ikhal.
+
+##### issue #396 
+
+De l'issue 396 il ressort le souhait de pouvoir choisir un thème via le fichier de configuration.
+https://github.com/pimutils/khal/issues/395
+
+##### issue #633
+
+L'issue 633 signale l'impossiblité de lire certaines partie de l'interface graphique d'ikhal, du fait des configurations graphiques des terminaux.
+![issue 633](img/633a.png)
+![issue 633](img/633b.png)
 
 
+#### Le souhait du mainteneur
+
+> Colors color theme should be changeable through the color theme.
+> This should be easily doable by `literal_evaling` a string and adding it to
+the selected color theme (as urwid iterates over the palette list and later
+attributes overwrite earlier ones with the same name).
+> Proper documentation might be an issue.
+
+##### Traduction / interprétation
+
+_Les thèmes et les couleurs des themes devraient etre modifiables depuis le thème de couleur._ 
+_Ceci devrait etre facilement réalisable réalisant un `literal_eval` sur une variable ajoutée dans les thèmes._
+_(urwid itere au-dessus en utilisant la palette de l'environnement graphique et ce sont ces derniers attributs qui écrasent écrasent les valeurs.)_
+_Une documentation plus complète pourrait faire l'objet d'une issue.
+
+
+![les couleurs dans ikhal](img/souhait.png)
+
+#### Etude du code
+
+Actuellement les deux thèmes possibles sont appelés par khal.spec.
+Le choix d'un thème se fait uniquement en modifiant ce fichier.
+Ces thèmes sont détaillés par une trentaine de  variables aux valeurs codées en dur dans le fichier `colors.py`.
+
+La configuration est construite sur la base de dictionnaires dont `obj.ctx`, peuplé lors de l'appel de la méthode `get_config`
+Lorsque les fichiers de configuration sont trouvés ils sont parcourus et le fichier `khal.spec` est utilisé pour peupler le dictionnaire user_config.
+La méthode `get_extra_values` identifie chaque intitulé de section et va chercher les items correspondants.
+Dans notre cas ce sont des tuples précisant la couleur du fond, la couleur de la police et éventuellement le formatage de police à appliquer pour chaque champ identifié du thème.
+
+> **Nota**
+Il existe trente noms de champs dans un thème. La documentation ne permet pas d'identifier la fonction de tous. Certains restent introuvables ailleurs dans le code et des zones d'ikhal n'ont pas leur couleur impactée par khal.
+
+A ce stade nous pouvons réaliser l'implémentation du choix du thème
+
+#### Variable theme
+
+La section `[view]theme` existe déja et nous souhaitons l'alimenter via le fichier de configuration.
+Pour aller chercher cette information dans le fichier de configuration 
+Comme toute information renseignée par l'utilisateur celle-ci doit être vérifiée.
+C'est pour cette raison que le dictionnaire de vérification `fdict` est enrichi de cette section à vérifier.
+
+#### Contribution
+
+L'ajout d'un paramètre modifiable par l'utilisateur via l'enrichissement du fichier config est déja une fonctionnalité existante pour d'autres paramètres (chemin des calendriers, format de date ...).
+Il s'agit donc de suivre la structure déja existante au sein du code pour réaliser le travail.
+C'est pour cette raison que l'issue a été étiquetée "débutant".
+
+
+
+#### Enrichissement de dictionnaire
+
+Khal étant très structuré, il faut renseigner le dictionnaire qui recense les informations à récupérer.
+Dans la méthode de recherche de configuration `find_configuration_file()`, nous signifions que nous désirons ajouter une section `theme` au dictionnaire principal en enrichissant `fdict`.
+```python
+    fdict = {'timezone': is_timezone,
+             'timedelta': is_timedelta,
+             'expand_path': expand_path,
+             'expand_db_path': expand_db_path,
+             'weeknumbers': weeknumber_option,
+             'monthdisplay': monthdisplay_option,
+             'color': is_color,
+             'theme': is_theme
+             }
+```
+
+#### Vérification
+
+Comme toute entrée utilisateur nous devons la vérifier.
+Ikhal regroupe les méthodes de vérification dans le fichier `utils.py`. Nous y ajoutons `is_theme`.
+
+```python
+def is_theme(option):
+    option = option.lower()
+    if option in ['dark', 'light']:
+        return 'user'
+    else:
+        raise VdtValueError(
+            "Invalid value '{}' for option 'theme', must be one of "
+            "'dark' or 'light' ".format(option))
+```
+
+Les thèmes valides sont écrits "en dur", tout comme d'autres méthodes de validation du fichier `utils.py`.
+La question se posera lors de la résolution de l'issue #633 de ne pas utiliser de valeurs codées en dur mais de se référer aux variables contenues dans le thème dynamique.
+
+Cette méthode est appelée par `config_checks` qui parcours l'ensemble des éléments à vérifier.
+
+##### Import de is_theme
+
+Nous demandons l'import de cette nouvelle méthode lors du chargement de `settings.py`
+
+```python
+from .utils import (config_checks, expand_db_path, expand_path,
+                    get_color_from_vdir, get_vdir_type, is_color, is_timedelta,
+                    is_timezone, weeknumber_option, monthdisplay_option, is_theme)
+```
+
+##### Recherche et traitement de la configuration utilisateur
+ 
+`config_checks( ... )` vérifie qu'une valeur est renseignée dans la configuration et la controle. Dans le cas d'une erreur, khal se rabat sur la valeur par défaut indiquée dans dans `khal.spec`
+
+```python
+    if not config['view']['theme']:
+        config['view']['theme'] = is_theme(
+            config['view']['theme'])
+```
+
+#### Documentation
+`khal.spec` contribue à la génération de la documentation aussi une légère reformulation des commentaires est réalisée.
+
+La documentation du fichier de configuration est également enrichie d'un exemple.
+
+
+#### Conclusion
+
+Une pull request documenté a été réalisée avec cette proposition, avec le point concernant le parcours de thème pour l'issue #633 car celle-ci implique la vérification potentielle de soixantes valeurs de couleurs. 
+
+\pagebreak
+
+### Issue 866: Effectuer les suppressions sans quitter le mode interactif
+
+#### Origine
+
+**https://github.com/pimutils/khal/issues/866**
+Une demande d'ajout dction qui est passée par pas moins de 5 issues entre 2016 et maintenant.
+Certains utilisateurs voudraient pouvoir appliquer les suppressions d'evenements sans quitter Ikhal.
+
+    
+#### Principe
+
+Le comportement normal d'Ikhal est de marquer les évenements pour suppression, puis d'appliquer les changements à sa fermeture. Le but serait ici de proposer une amélioration qui permet de contourner cette limitation.
+Geier a proposé dans une des issues de suivre le fonctionnement de mutt, et d'assigner une touche, qui se chargerait d'enregistrer les suppressions (dans mutt, cela peut être accomplis avec la touche '$')
+
+#### Étude
+
+Parmis les pistes évoquées par Geier, nous avons suivi celle de mutt,
+Pour ce faire nous avons défini un nouveau contrôle lié à la touche $ dans le fichier khal.spec.
+Celui-ci a été nommé cleanup, en rapport avec la fonction qu'il permet d'appeler. 
+
+Fichier settings/khal.spec
+```
+#cleanup deleted event
+cleanup = force_list(default=list('$'))
+```
+
+La fonction keypress elle, se sert des contrôles définis dans le khal.spec, pour effectuer des actions.
+Ici, à la pression de la touche $, on appelle la fonction "cleanup".
+
+```python
+def keypress(self, size, key):
+        prev_shown = self._eventshown
+        self._eventshown = False
+        self.clear_event_view()
+        if key in self._conf['keybindings']['new']:
+            self.new(self.focus_date, None)
+            key = None
+        elif key in self._conf['keybindings']['cleanup']:
+            self.pane.cleanup(None)
+            key = None
+        [...]
+```
+
+Cette fonction est à l'origine utilisée dans Ikhal, au moment de la fermeture, pour supprimer les évenements marqués pour suppression. L'appeler durant l'exécution permet d'inscrire directement les changements sur le disque. 
+
+```python
+def cleanup(self, data):
+        """delete all events marked for deletion"""
+        for part in self._deleted[ALL]:
+            account, href, etag = part.split('\n', 2)
+            self.collection.delete(href, etag, account)
+        for part, rec_id in self._deleted[INSTANCES]:
+            account, href, etag = part.split('\n', 2)
+            event = self.collection.get_event(href, account)
+            event.delete_instance(rec_id)
+            self.collection.update(event)
+```
+
+
+
+
+
+#### Etat actuel
+
+Avec les modifications actuelles, il est possible d'enregistrer les modifications sur le disque, mais il reste à trouver une solution pour rafraichir l'écran : en effet l'interface montre toujours les évenements marqués pour suppression, ce qui inclu potentiellement de modifier la fonction cleanup.
+En conclusion, il faudra trouver une solution à ce dernier problème, avant de proposer une réponse.
+
+## Conclusion
+
+### Nouvelles connaissances acquises
+
+S'intéresser à **khal** a été une source d'approfondissement de connaissances importante, notamment en ce qui concerne l'univers **python**:
+
+#### Techniques
+
+- Test unitaires avec `py.test`
+- Test de versions de dépendances avec `tox`
+- Nous avons découvert les joies du debuggage, notamment avec `pdb`, `ipdb` et `pudb`
+- Perfectionnement dans l'utilisation de git
+    - `git reflog`
+    - `git bisect`
+    - `git fetch`
+
+Cela a également l'occasion de découvrir l'existence de bibliothèques python:
+
+- `datetime` pour manipuler les objets relatifs au temps
+- `py-tz` pour manipuler les timezones
+- `click` pour gérer très efficacement les arguments passés en ligne de commande
+- `configobj` pour gérer très simplement et efficacement des fichiers de configuration
+
+### Points durs rencontrés
+
+#### Blocages
+
+La confrontation à des blocages dans le code n'est jamais une expérience agréable, surtout quand ce même blocage survient longtemps après le début de la contribution. On est toujours tenté de passer plus de temps à résoudre le souci, tout en se demandant à partir de quand il vaudrait mieux passer à autre chose.
+
+Nous avons peut-être pu perdre du temps en restant trop bloqué sur certaines fonctionnalités, ou au contraire en voulant changer rapidement lorsqu'une difficulté apparaissait. Cela demeure un bon moyen de découvrir comment chacun réagit.
+
+#### Confusion dans les retours d'expérience d'utilisateurs
+
+Le monde du logiciel a la particularité de laisser à tout le monde la possibilité de faire des retours ainsi que des suggestions, et les outils prévus à cet effet sont aujourd'hui d'une efficacité considérable. Il arrive toujours cependant de se perdre un peu entre tous les rapports utilisateurs, certains ne vivant pas l'expérience de la même manière que l'autre.
+
+Il est parfois un peu confus d'avancer dans tous ces retours, surtout lorsque ceux-ci sont plus ou moins liés entre eux.
+
+#### Apparition de bugs en amont
+
+Il est arrivé à deux reprises que des bugs apparaissent sur des dépendances utlisées par le logiciel, ce qui nous a fait perdre du temps et même obligé à nous poser la question de à savoir s'il fallait s'investir également dans ces dépendances là. Nous ne l'avons pas fait mais nous avons du attendre que nos retours d'expériences à ces mêmes dépendances soient pris en compte et corrigés (heuresement nous n'étions pas les seuls à avoir rencontré ces problèmes).
+
+#### Longueur dans les échanges
+
+Le fait que **khal** ne soit pas un énorme projet a fait que les échanges avec l'équipe ait pu prendre un certain temps et nous bloquer certaines fois.
+
+### Pour finir
+
+En conclusion, les quelques soucis rencontrés n'ont jamais remis en cause l'implication dans le projet, mais nous ont fait comprendre que le temps est primordial dans un projet de logiciel Libre / Open-Source. Il est en effet impossible de se rendre compte avant de s'attaquer à une contribution combien de temps elle va prendre.
+
+Si cela devait être repris depuis le début, il est sûr que nous essayerions pour ceratins d'entre nous de participer au projet par plus petites contributions.
+
+Cependant, les connaissances acquises par cette expérience sont extrêmement formatrices car en s'emparant des outils ou des techniques que l'on ne connaît pas encore mais que l'on doit utiliser pour arriver à ses fins, nous apprenons énormément.
+
+D'ailleurs, il a été décidé de garder notre organisation **Khalzone** afin de continuer et surtout terminer certains de nos contributions en cours. Un de nos membre est même devenu mainteneur au sein du projet **Khal**.
 
 # Annexes
 
@@ -356,7 +776,7 @@ faut-il essayer d'en faire abstraction?
 - [https://github.com/pimutils/khal](https://github.com/pimutils/khal)
 - Création du projet en **août 2014**
 - Un peu plus de **2000 commits**
-- **59 contributeurs**
+- **58 contributeurs**
 
 **geier**, mainteneur principal du projet, est un neurophysicien (donc
 pas développeur professionnel) et travaille sur le logiciel pendant son
@@ -389,7 +809,7 @@ en ligne de commande et TUI basé sur les standards de la
 capable de se synchroniser avec des serveurs CalDAV au travers de
 [**Vdirsyncer**](https://github.com/pimutils/vdirsyncer).
 
-#### Vdirsyncer
+### Vdirsyncer
 
 On voit que **vdirsyncer** stocke les informations synchronisées dans des
 dossiers locaux, au format `.ics` pour les calendiers, dans lesquels nous
@@ -398,6 +818,13 @@ allons pouvoir interagir grâce à **khal**.
 **vdirsyncer** n'est donc pas indispensable à l'utilisation de
 **khal**. Cependant il offre un moyen extrêmement simple de synchroniser
 ses agendas avec un serveur distant.
+
+### urwid
+
+**urwid** est une bibliothèque permettant des rendus rapides d'interface.
+Sa gestion des couleurs est relativement interessante et pour l'instant ikhal -qui en a la capacité- n'exploite pas les rendus avec des codes 256 couleurs voire en code type html 24 bits. 
+
+
 
 ## Pourquoi avoir choisi ce projet ?
 
