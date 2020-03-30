@@ -2,7 +2,7 @@ from: markdown
 
 to: pdf
 
-output-file: rapport.pdf
+output-file: rapport-projet-khal.pdf
 
 input-files:
   - ./rapport.md
@@ -19,15 +19,16 @@ metadata:
   title: Rapport de projet
   geometry: [top=1.5cm, bottom=3cm, left=3cm, right=3cm]
   mainfont: DejaVu Serif
-  fontsize: 11pt
+  fontsize: 10pt
   language: fr-FR
   type: report
   colorlinks: true
 
 table-of-contents: true
+title-prefix: "Table des matières"
 
 highlight-style: zenburn
 
 variables:
-  # documentclass: scrartcl
-  documentclass: article
+  documentclass: scrartcl
+  # documentclass: article
